@@ -1,4 +1,4 @@
-# FAQS
+# FAQs
 
 > 1. [Is there an offline app for regex101?](https://github.com/firasdib/Regex101/wiki#is-there-an-offline-app-for-regex101)
 > 1. [How to prefill the fields on the interface via URL?](https://github.com/firasdib/Regex101/wiki#how-to-prefill-the-fields-on-the-interface-via-url)
