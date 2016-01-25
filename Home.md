@@ -36,9 +36,9 @@ For **PCRE**, regex101 compiles its library from PCRE 16-bit library, while PHP 
 
 Known issue: https://github.com/firasdib/Regex101/issues/216
 
-For **JavaScript**, regex101 uses the browser's regex engine, so you may see different result on different browser for the same test case.
+For **JavaScript**, regex101 uses the browser's regex engine, so you may see different results on different browsers for the same test case.
 
-For **Python**, regex101 implements it on top of PCRE library, by suppressing features available not available in Python.
+For **Python**, regex101 implements it on top of PCRE library, by suppressing features not available in Python.
 
 Check the list for [known issues](https://github.com/firasdib/Regex101/issues?q=is%3Aissue+label%3Apython+is%3Aopen).
 
