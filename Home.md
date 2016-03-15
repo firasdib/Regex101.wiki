@@ -26,7 +26,11 @@ From https://github.com/firasdib/Regex101/issues/292
 
 ## How to input control character on regex101?
 
-You shouldn't test those on an online tester in the first place. Anyway, you can work around by setting the `regex_string` testarea directly in the developer console (`$("#regex_string")[0].value = "test\0string\n"`). Which characters are supported depends on the browser implementation, but `\r\n` sequence and lone `\r` are generally converted to `\n`.
+You shouldn't test those on an online tester in the first place. Anyway, you can work around by setting the `regex_string` testarea directly in the developer console:
+
+    $("#regex_string")[0].value = "test\0string\n"
+
+Which characters are supported depends on the browser implementation, but `\r\n` sequence and lone `\r` are generally converted to `\n`.
 
 From https://github.com/firasdib/Regex101/issues/257
 
