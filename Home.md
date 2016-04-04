@@ -42,7 +42,7 @@ Known issue: https://github.com/firasdib/Regex101/issues/216
 
 For **JavaScript**, regex101 uses the browser's regex engine, so you may see different results on different browsers for the same test case.
 
-For **Python**, regex101 implements it on top of PCRE library, by suppressing features not available in Python.
+For **Python**, regex101 implements it on top of PCRE library, by suppressing features not available in Python. However, there are minor differences which have not been ironed out.
 
 Check the list for [known issues](https://github.com/firasdib/Regex101/issues?q=is%3Aissue+label%3Apython+is%3Aopen).
 
