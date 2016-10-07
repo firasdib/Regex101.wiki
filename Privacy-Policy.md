@@ -1,0 +1,7 @@
+# Privacy Policy
+
+Everyone is welcome to use this service. The only request is that you do no redistribute my code as your own without my permission. 
+
+No data is ever sent to the server unless you explicitly do so. If you hit `Save Regex`, the data will be send to the server and persisted in a database for all eternity. Upon creation you will receive a link that only you will ever be given that will allow you to delete your data from the server permanently.
+
+When you sign in through any third party using oauth, none of your private information is saved on my server. Only an identifier retrieved from the third party is used in order to identify your account uniquely in the future.
