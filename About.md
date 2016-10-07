@@ -1,4 +1,3 @@
-# About
 The page has been created, developed and is maintained by [Firas Dib](mailto:firas.dib@gmail.com). Multiple users help out with testing, documentation, bug fixing/reporting, keeping this repository in check, etc:
 
 - @OnlineCop
