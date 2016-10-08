@@ -6,108 +6,24 @@ The oauth mechanism itself is beyond the purpose of API documentation.
 
 #Table of Contents
 
-  * [Table of Contents](#table-of-contents)
   * [✦ Public Methods](#-public-methods)
-    * [✪ Retrieve an Entry](#-retrieve-an-entry-)
-      * [Required URL parts:](#required-url-parts)
-      * [Sample call:](#sample-call)
-        * [cURL](#curl)
-      * [Success Response: <strong>200</strong>](#success-response-200)
-      * [Error response: <strong>404</strong>](#error-response-404)
-    * [✪ Delete an Entry](#-delete-an-entry-)
-      * [Required Parameters:](#required-parameters)
-      * [Sample call:](#sample-call-1)
-        * [cURL](#curl-1)
-      * [Success Response <strong>200</strong>](#success-response-200-1)
-      * [Error Response <strong>404</strong>](#error-response-404-1)
-    * [✪ Create an Entry](#-create-an-entry-)
-      * [Required Parameters:](#required-parameters-1)
-      * [Optional Parameters:](#optional-parameters)
-      * [Sample call:](#sample-call-2)
-        * [cURL](#curl-2)
-      * [Success Response <strong>200</strong>](#success-response-200-2)
-      * [Error Response <strong>404</strong>](#error-response-404-2)
-    * [✪ Update an Entry](#-update-an-entry-)
-      * [Required Parameters:](#required-parameters-2)
-      * [Optional Parameters:](#optional-parameters-1)
-      * [Sample call:](#sample-call-3)
-        * [cURL](#curl-3)
-      * [Success Response <strong>200</strong>](#success-response-200-3)
-      * [Error Response <strong>404</strong>](#error-response-404-3)
+    * [✪ Retrieve an Entry](#-retrieve-an-entry-) » [[Required parameters](#required-parameters), Sample: [call](#sample-call), [success](#success-response-200), [error](#error-response-404)]
+    * [✪ Delete an Entry](#-delete-an-entry-) » [[Required parameters](#required-parameters-1), Sample: [call](#sample-call-1), [success](#success-response-200-1), [error](#error-response-400)]
+    * [✪ Create an Entry](#-create-an-entry-) » [[Required parameters](#required-parameters-2), Sample: [call](#sample-call-2), [success](#success-response-200-2), [error](#error-response-400-1)]
+    * [✪ Update an Entry](#-update-an-entry-) » [[Required parameters](#required-parameters-3), Sample: [call](#sample-call-3), [success](#success-response-200-3), [error](#error-response-400403)]
   * [✦ Authenticated methods](#-authenticated-methods)
-    * [✪ Edit Entry Tags](#-edit-entry-tags-)
-      * [Required Parameters:](#required-parameters-3)
-      * [Optional Parameters:](#optional-parameters-2)
-      * [Sample call:](#sample-call-4)
-        * [cURL](#curl-4)
-      * [Success Response <strong>200</strong>](#success-response-200-4)
-      * [Error Response <strong>404</strong>](#error-response-404-4)
-    * [✪ Edit Entry Title](#-edit-entry-title-)
-      * [Required Parameters:](#required-parameters-4)
-      * [Optional Parameters:](#optional-parameters-3)
-      * [Sample call:](#sample-call-5)
-        * [cURL](#curl-5)
-      * [Success Response <strong>200</strong>](#success-response-200-5)
-      * [Error Response <strong>404</strong>](#error-response-404-5)
-    * [✪ Lock or Unlock Entry](#-lock-or-unlock-entry-)
-      * [Required Parameters:](#required-parameters-5)
-      * [Optional Parameters:](#optional-parameters-4)
-      * [Sample call:](#sample-call-6)
-        * [cURL](#curl-6)
-      * [Success Response <strong>200</strong>](#success-response-200-6)
-      * [Error Response <strong>404</strong>](#error-response-404-6)
-    * [✪ Mark or Unmark Entry as Favorite](#-mark-or-unmark-entry-as-favorite-)
-      * [Required Parameters:](#required-parameters-6)
-      * [Optional Parameters:](#optional-parameters-5)
-      * [Sample call:](#sample-call-7)
-        * [cURL](#curl-7)
-      * [Success Response <strong>200</strong>](#success-response-200-7)
-      * [Error Response <strong>404</strong>](#error-response-404-7)
-    * [✪ List All User Entries](#-list-all-user-entries-)
-      * [Required Parameters:](#required-parameters-7)
-      * [Optional Parameters:](#optional-parameters-6)
-      * [Sample call:](#sample-call-8)
-        * [cURL](#curl-8)
-      * [Success Response <strong>200</strong>](#success-response-200-8)
-    * [✪ List User Favorite Entries](#-list-user-favorite-entries-)
-      * [Required Parameters:](#required-parameters-8)
-      * [Optional Parameters:](#optional-parameters-7)
-      * [Sample call:](#sample-call-9)
-        * [cURL](#curl-9)
-      * [Success Response <strong>200</strong>](#success-response-200-9)
-      * [Error Response <strong>404</strong>](#error-response-404-8)
-    * [✪ List User Authored Entries](#-list-user-authored-entries-)
-      * [Required Parameters:](#required-parameters-9)
-      * [Optional Parameters:](#optional-parameters-8)
-      * [Sample call:](#sample-call-10)
-        * [cURL](#curl-10)
-      * [Success Response <strong>200</strong>](#success-response-200-10)
-      * [Error Response <strong>404</strong>](#error-response-404-9)
-    * [✪ List All User Library Entries ](#-list-all-user-library-entries--)
-      * [Required Parameters:](#required-parameters-10)
-      * [Optional Parameters:](#optional-parameters-9)
-      * [Sample call:](#sample-call-11)
-        * [cURL](#curl-11)
-      * [Success Response <strong>200</strong>](#success-response-200-11)
-      * [Error Response <strong>404</strong>](#error-response-404-10)
-    * [✪ Publish an Entry to the Library ](#-publish-an-entry-to-the-library--)
-      * [Required Parameters:](#required-parameters-11)
-      * [Optional Parameters:](#optional-parameters-10)
-      * [Sample call:](#sample-call-12)
-        * [cURL](#curl-12)
-      * [Success Response <strong>200</strong>](#success-response-200-12)
-      * [Error Response <strong>404</strong>](#error-response-404-11)
-    * [✪ List and/or Search All Library Entries](#-list-andor-search-all-library-entries-)
-      * [Required Parameters:](#required-parameters-12)
-      * [Optional Parameters:](#optional-parameters-11)
-      * [Sample call:](#sample-call-13)
-        * [cURL](#curl-13)
-      * [Success Response <strong>200</strong>](#success-response-200-13)
-      * [Error Response <strong>404</strong>](#error-response-404-12)
-  * [Limitations](#limitations)
-  * [Contact](#contact)
-
-
+    * [✪ Edit Entry Tags](#-edit-entry-tags-) » [[Required parameters](#required-parameters-4), Sample: [call](#sample-call-4), [success](#success-response-200-4), [error](#error-response-404-1)]
+    * [✪ Edit Entry Title](#-edit-entry-title-) » [[Required parameters](#required-parameters-5), Sample: [call](#sample-call-5), [success](#success-response-200-5), [error](#error-response-400404)]
+    * [✪ Lock or Unlock Entry](#-lock-or-unlock-entry-) » [[Required parameters](#required-parameters-6), Sample: [call](#sample-call-6), [success](#success-response-200-6), [error](#error-response-400403-1)]
+    * [✪ Mark or Unmark Entry as Favorite](#-mark-or-unmark-entry-as-favorite-) » [[Required parameters](#required-parameters-7), Sample: [call](#sample-call-7), [success](#success-response-200-7), [error](#error-response-400-2)]
+    * [✪ Mark or Unmark Entry as Private](#-mark-or-unmark-entry-as-private-) » [[Required parameters](#required-parameters-8), Sample: [call](#sample-call-8), [success](#success-response-200-8), [error](#error-response-400403-2)]
+    * [✪ List All User Entries](#-list-all-user-entries-) » [[Required parameters](#required-parameters-9), Sample: [call](#sample-call-9), [success](#success-response-200-9), [error](#error-response-400-3)]
+    * [✪ List User Favorite Entries](#-list-user-favorite-entries-) » [[Required parameters](#required-parameters-10), Sample: [call](#sample-call-10), [success](#success-response-200-10), [error](#error-response-404-2)]
+    * [✪ List User Authored Entries](#-list-user-authored-entries-) » [[Required parameters](#required-parameters-11), Sample: [call](#sample-call-11), [success](#success-response-200-11), [error](#error-response-400-4)]
+    * [✪ List All User Library Entries ](#-list-all-user-library-entries--) » [[Required parameters](#required-parameters-12), Sample: [call](#sample-call-12), [success](#success-response-200-12), [error](#error-response-400-5)]
+    * [✪ Vote Library Entry Up or Down](#-vote-library-entry-up-or-down-) » [[Required parameters](#required-parameters-13), Sample: [call](#sample-call-13), [success](#success-response-200-13), [error](#error-response-400-401)]
+    * [✪ Publish an Entry to the Library ](#-publish-an-entry-to-the-library--) » [[Required parameters](#required-parameters-14), Sample: [call](#sample-call-14), [success](#success-response-200-14), [error](#error-response-400-6)]
+    * [✪ List and/or Search All Library Entries](#-list-andor-search-all-library-entries-) » [[Required parameters](#required-parameters-15), Sample: [call](#sample-call-15), [success](#success-response-200-15), [error](#error-response-400-7)]
 
 #✦ Public Methods
 
@@ -117,10 +33,14 @@ URL|Method
 :-:|:-:
 /api/regex/**uniqueID**/**revision**|GET
 
-###Required URL parts:
+###Required parameters:
 
 - **uniqueID**: entry's unique ID
 - **revision**: entry's revision number
+
+###Optional Parameters:
+
+none
 
 ###Sample call:
 
@@ -258,6 +178,10 @@ URL|Method
 
 - **deleteCode**: entry's specific delete code
 
+###Optional Parameters:
+
+none
+
 ###Sample call:
 ####cURL
 ```php
@@ -380,7 +304,7 @@ print(response.text)
 }
 ```
 
-###Error Response **`404`**
+###Error Response **`400`**
 
 ```js
 {"error": "Invalid delete code (Error Id: de5d83ef-fe6c-4127-83d8-4d5c9abdfc5a)"}
@@ -735,11 +659,12 @@ print(response.text)
   "isLibraryEntry": false
 }
 ```
-###Error Response **`404`**
+###Error Response **`400`**
 
 ```js
 {"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
 ```
+
 
 <hr>
 ##✪ Update an Entry [⇧](#table-of-contents)
@@ -1109,7 +1034,7 @@ print(response.text)
   "isLibraryEntry": false
 }
 ```
-###Error Response **`404`**
+###Error Response **`400,403`**
 
 ```js
 {"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
@@ -1122,11 +1047,11 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/apiuser/history/**uniqueID**/**page#**/tags|PUT
+/api/user/history/**uniqueID**/**version#**/tags|PUT
 
 ###Required Parameters:
-- **uniqueID**: entry's unique ID<br/>
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Page number can be obtained by listing all entries first.<br/>
+- **uniqueID**: entry's unique ID
+- **version#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
 - **tags**: desired tags
 	- *Note:* this is not cumulative, it will replace the tags altogether. If an empty array is sent, all tags will be removed from the entry.
 
@@ -1263,13 +1188,13 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/apiuser/history/**uniqueID**/**page#**/title|PUT
+/api/user/history/**uniqueID**/**version#**/title|PUT
 
 ###Required Parameters:
 
-- **uniqueID**: entry's unique ID<br/>
-- **title**: desired title<br/>
-- **page#**: this entry's page number, using digits; i.e. `1`, `2`, and so on. Page number can be obtained by listing all entries first.
+- **uniqueID**: entry's unique ID
+- **version#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
+- **title**: desired title
 
 ###Optional Parameters:
 
@@ -1389,7 +1314,7 @@ print(response.text)
   "message": "Title updated"
 }
 ```
-###Error Response **`404`**
+###Error Response **`400,404`**
 
 ```js
 {"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
@@ -1400,11 +1325,11 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/apiuser/history/**uniqueID**/lock|PUT
+/api/user/history/**uniqueID**/lock|PUT
 
 ###Required Parameters:
 
-- **uniqueID**: entry's unique ID<br/>
+- **uniqueID**: entry's unique ID
 - **isLocked**: can be `true` or `false`
 
 ###Optional Parameters:
@@ -1525,7 +1450,7 @@ print(response.text)
   "message": "Lock status updated"
 }
 ```
-###Error Response **`404`**
+###Error Response **`400,403`**
 
 ```js
 {"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
@@ -1536,13 +1461,13 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/apiuser/favorite/**uniqueID**/**page#**|PUT
+/api/user/favorite/**uniqueID**/**version#**|PUT
 
 ###Required Parameters:
 
 - **uniqueID**: entry's unique ID<br/>
 - **isFavorite**: changes favorite status for entry with uniqueID specified. Can be `true` or `false`.<br/>
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing all entries first.
+- **version#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
 
 ###Optional Parameters:
 
@@ -1662,25 +1587,166 @@ print(response.text)
   "message": "Favorite status updated"
 }
 ```
-###Error Response **`404`**
+###Error Response **`400`**
 
 ```js
 {
-  "error": "Unable to service request (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)"
+  "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)"
 }
 ```
 <hr>
+
+##✪ Mark or Unmark Entry as Private [⇧](#table-of-contents)
+>**This method requires authentication**.
+
+URL|Method
+:-:|:-:
+/api/user/history/**uniqueID**/private|PUT
+
+###Required Parameters:
+
+- **uniqueID**: entry's unique ID<br/>
+- **isPrivate**: changes private status for entry with uniqueID specified. Can be `true` or `false`.
+	- *Note:* you may not mark an entry submitted to the library as private
+
+
+###Optional Parameters:
+
+none
+
+###Sample call:
+####cURL
+```php
+curl -X PUT -H "Content-Type: application/json" -d '{"isPrivate":true}' "https://regex101.com/api/user/history/8UvNcD/private"
+```
+<details>
+  <summary>See this sample call in other languages</summary>
+  <p>
+
+####PHP
+```php
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, array(
+  CURLOPT_URL => "https://regex101.com/api/user/history/8UvNcD/private",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "PUT",
+  CURLOPT_POSTFIELDS => "{\"isPrivate\":true}",
+  CURLOPT_HTTPHEADER => array(
+    "content-type: application/json"
+  ),
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+```
+####JavaScript
+```javascript
+var data = JSON.stringify({
+  "isPrivate": true
+});
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("PUT", "https://regex101.com/api/user/history/8UvNcD/private");
+xhr.setRequestHeader("content-type", "application/json");
+
+xhr.send(data);
+```
+####nodeJS
+```js
+var http = require("https");
+
+var options = {
+  "method": "PUT",
+  "hostname": "regex101.com",
+  "port": null,
+  "path": "/api/user/history/8UvNcD/private",
+  "headers": {
+    "content-type": "application/json"
+  }
+};
+
+var req = http.request(options, function (res) {
+  var chunks = [];
+
+  res.on("data", function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on("end", function () {
+    var body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.write(JSON.stringify({ isPrivate: true }));
+req.end();
+```
+####Python
+```python
+import requests
+
+url = "https://regex101.com/api/user/history/8UvNcD/private"
+
+payload = "{\"isPrivate\":true}"
+headers = {'content-type': 'application/json'}
+
+response = requests.request("PUT", url, data=payload, headers=headers)
+
+print(response.text)
+```
+  </p>
+</details>
+
+###Success Response **`200`**
+
+```js
+{
+  "message": "Private status updated"
+}
+```
+###Error Response **`400,403`**
+
+```js
+{
+  "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)"
+}
+```
+<hr>
+
 ##✪ List All User Entries [⇧](#table-of-contents)
 >**This method requires authentication**.
 
 URL|Method
 :-:|:-:
 /api/user/history/all/**page#**|GET
-/api/user/history/favorites/1/?**filterTags**=awesome&**filterTags**=taggy|GET
+/api/user/history/all/1/?**filterTags**=awesome&**filterTags**=taggy|GET
 
 ###Required Parameters:
 
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing all entries first.
+- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first.
 
 ###Optional Parameters:
 
@@ -1815,8 +1881,9 @@ print(response.text)
       ]
     }
   ]
-}```
-###Error Response **`404`**
+}
+```
+###Error Response **`400`**
 
 ```js
 {"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
@@ -1828,11 +1895,11 @@ print(response.text)
 URL|Method
 :-:|:-:|:-:
 /api/user/history/favorites/**page#**|GET
-/api/user/history/favorites/1/?**filterTags**=awesome&**filterTags**=taggy|GET
+/api/user/history/favorites/**page#**?**filterTags**=awesome&**filterTags**=taggy|GET
 
 ###Required Parameters:
 
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing all entries first.
+- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
 ###Optional Parameters:
 
@@ -1969,7 +2036,7 @@ print(response.text)
   ]
 }
 ```
-###Error Response **`404`**
+###Error Response **`400`**
 
 ```js
 {"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
@@ -1981,10 +2048,10 @@ print(response.text)
 URL|Method
 :-:|:-:|:-:
 /api/user/history/mine/**page#**|GET
-/api/user/history/mine/1/?**filterTags**=awesome&**filterTags**=taggy|GET
+/api/user/history/mine/**page#**?**filterTags**=awesome&**filterTags**=taggy|GET
 ###Required Parameters:
 
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing all entries first.
+- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
 ###Optional Parameters:
 
@@ -2141,7 +2208,7 @@ print(response.text)
   ]
 }
 ```
-###Error Response **`404`**
+###Error Response **`400`**
 
 ```js
 {"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
@@ -2153,11 +2220,11 @@ print(response.text)
 URL|Method
 :-:|:-:
 /api/user/history/library/**page#**|GET
-/api/user/history/library/1/?**filterTags**=awesome&**filterTags**=taggy|GET
+/api/user/history/library/**page#**?**filterTags**=awesome&**filterTags**=taggy|GET
 
 ###Required Parameters:
 
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Number of pages is in the response.
+- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Number of pages is in the response. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
 ###Optional Parameters:
 
@@ -2309,12 +2376,152 @@ print(response.text)
   ]
 }
 ```
-###Error Response **`404`**
+###Error Response **`400`**
 
 ```js
 {"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
 ```
 <hr>
+
+##✪ Vote Library Entry Up or Down [⇧](#table-of-contents)
+>**This method requires authentication**.
+
+URL|Method
+:-:|:-:
+/api/library/**uniqueID**/vote|POST
+
+###Required Parameters:
+
+- **uniqueID**: entry's unique ID<br/>
+- **vote**: vote entry up by sending value `1`, down by sending `-1`, or withdraw your vote by sending `0`.
+
+###Optional Parameters:
+
+none
+
+###Sample call:
+####cURL
+```php
+curl -X POST -H "Content-Type: application/json" \
+-d '{"vote": 0}' "https://regex101.com/api/library/GeIOpq/vote"
+```
+<details>
+  <summary>See this sample call in other languages</summary>
+  <p>
+
+####PHP
+```php
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, array(
+  CURLOPT_URL => "https://regex101.com/api/library/GeIOpq/vote",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "POST",
+  CURLOPT_POSTFIELDS => "{\"vote\": 0}",
+  CURLOPT_HTTPHEADER => array(
+    "content-type: application/json"
+  ),
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+```
+####JavaScript
+```javascript
+var data = JSON.stringify({
+  "vote": 0
+});
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+
+xhr.open("POST", "https://regex101.com/api/library/GeIOpq/vote");
+xhr.setRequestHeader("content-type", "application/json");
+
+xhr.send(data);
+```
+####nodeJS
+```js
+var http = require("https");
+
+var options = {
+  "method": "POST",
+  "hostname": "regex101.com",
+  "port": null,
+  "path": "/api/library/GeIOpq/vote",
+  "headers": {
+    "content-type": "application/json"
+  }
+};
+
+var req = http.request(options, function (res) {
+  var chunks = [];
+
+  res.on("data", function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on("end", function () {
+    var body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.write(JSON.stringify({ vote: 0 }));
+req.end();
+```
+####Python
+```python
+import requests
+
+url = "https://regex101.com/api/library/GeIOpq/vote"
+
+payload = "{\"vote\": 0}"
+headers = {'content-type': 'application/json'}
+
+response = requests.request("POST", url, data=payload, headers=headers)
+
+print(response.text)
+```
+  </p>
+</details>
+
+###Success Response **`200`**
+
+```js
+{
+  "message": "Vote registered"
+}
+```
+###Error Response **`400, 401`**
+
+```js
+{
+  "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)"
+}
+```
+<hr>
+
 ##✪ Publish an Entry to the Library  [⇧](#table-of-contents)
 >**This method requires authentication**.
 
@@ -2322,7 +2529,7 @@ URL|Method|content-type
 :-:|:-:|:-:
 /api/library|POST|application/json
 
-This method will return a `permalinkFragment` which is the entry's unique ID with which you can build both an edit and a library url: **https://regex101.com/r/UbxW2T/1** and **https://regex101.com/library/UbxW2T**
+This method will return a `permalinkFragment` which is the entry's unique ID with which you can build both an editor view and a library view: **https://regex101.com/r/UbxW2T/1** and **https://regex101.com/library/UbxW2T**
 
 ###Required Parameters:
 
@@ -2685,7 +2892,7 @@ print(response.text)
   "permalinkFragment": "UbxW2T",
 }
 ```
-###Error Response **`404`**
+###Error Response **`400`**
 
 ```js
 {"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
@@ -2698,14 +2905,15 @@ print(response.text)
 URL|Method
 :-:|:-:|:-:
 /api/library/**page#**|GET
-/api/library/1/?**search**=keyword+here&**order**=MOST_POINTS&**filterFlavors**=pcre|GET
+/api/library/1?**search**=keyword+here&**order**=MOST_POINTS&**filterFlavors**=pcre|GET
 ###Required Parameters:
 
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing all entries first.
+- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
 ###Optional Parameters:
 
-- **search**: desired search keywords<br/>
+- **search**: desired search keywords
+	- *Note:* this changes returned page numbers, i.e. only search results are returned
 - **order**: order results, values can be `MOST_POINTS`,`MOST_RECENT`,`LEAST_POINTS`<br/>
 - **filterFlavors**: filter results by flavor: `pcre`, `javascript`, `golang`, `python`
 	- *Note:* flavors can be combined
@@ -2830,14 +3038,11 @@ print(response.text)
   "pages": 1
 }
 ```
-###Error Response **`404`**
+###Error Response **`400`**
 
 ```js
 {"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
 ```
-
-#Limitations
-Please keep in mind that there are limits to the number of API requests you can make per second. Although this may change without notifications, a good number to keep in mind is 2 requests per second.
 
 #Contact
 If you bump into any errors while using the API, please [open a new GitHub issue](https://github.com/firasdib/Regex101/issues/new).
