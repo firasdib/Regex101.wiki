@@ -22,8 +22,9 @@ The oauth mechanism itself is beyond the purpose of API documentation.
     * [✪ List User Authored Entries](#-list-user-authored-entries-) » [[Required parameters](#required-parameters-11), Sample: [call](#sample-call-11), [success](#success-response-200-11), [error](#error-response-400-4)]
     * [✪ List All User Library Entries ](#-list-all-user-library-entries--) » [[Required parameters](#required-parameters-12), Sample: [call](#sample-call-12), [success](#success-response-200-12), [error](#error-response-400-5)]
     * [✪ Vote Library Entry Up or Down](#-vote-library-entry-up-or-down-) » [[Required parameters](#required-parameters-13), Sample: [call](#sample-call-13), [success](#success-response-200-13), [error](#error-response-400-401)]
-    * [✪ Publish an Entry to the Library ](#-publish-an-entry-to-the-library--) » [[Required parameters](#required-parameters-14), Sample: [call](#sample-call-14), [success](#success-response-200-14), [error](#error-response-400-6)]
-    * [✪ List and/or Search All Library Entries](#-list-andor-search-all-library-entries-) » [[Required parameters](#required-parameters-15), Sample: [call](#sample-call-15), [success](#success-response-200-15), [error](#error-response-400-7)]
+    * [✪ Publish a Library Entry ](#-publish-a-library-entry--) » [[Required parameters](#required-parameters-14), Sample: [call](#sample-call-14), [success](#success-response-200-14), [error](#error-response-400-6)]
+    * [✪ Update a Library Entry ](#-update-a-library-entry--) » [[Required parameters](#required-parameters-15), Sample: [call](#sample-call-15), [success](#success-response-200-15), [error](#error-response-400-7)]
+    * [✪ List and/or Search All Library Entries](#-list-andor-search-all-library-entries-) » [[Required parameters](#required-parameters-16), Sample: [call](#sample-call-16), [success](#success-response-200-16), [error](#error-response-400-8)]
 
 #✦ Public Methods
 
@@ -2522,7 +2523,7 @@ print(response.text)
 ```
 <hr>
 
-##✪ Publish an Entry to the Library  [⇧](#table-of-contents)
+##✪ Publish a Library Entry  [⇧](#table-of-contents)
 >**This method requires authentication**.
 
 URL|Method|content-type
@@ -2533,7 +2534,6 @@ This method will return a `permalinkFragment` which is the entry's unique ID wit
 
 ###Required Parameters:
 
-Include the following in the POST request:
 
 - **regex**: your regular expression
 - **flags**: flags to be enabled for this regular expression
@@ -2897,8 +2897,388 @@ print(response.text)
 ```js
 {"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
 ```
-
 <hr>
+
+##✪ Update a Library Entry  [⇧](#table-of-contents)
+>**This method requires authentication**.
+
+URL|Method|content-type
+:-:|:-:|:-:
+/api/library|POST|application/json
+
+###Required Parameters:
+
+
+
+- **regex**: your regular expression
+- **flags**: flags to be enabled for this regular expression
+- **delimiter**: delimiter character to be used, i.e. `"`, or `@`, or `/`
+- **flavor**: desired regular expression engine, i.e. `pcre`, or `python`, or `javascript`, etc.
+- **title**: desired title for this library entry
+- **description**: a description for this regex
+- **permalinkFragment**: unique ID for the entry to be updated
+
+###Optional Parameters:
+
+- **author**: author's name
+- **testString**: desired test string
+- **substitution**: a substitution pattern for this regex
+- **unitTests**: JSON array containing each unit test, composed of the following variables:
+	- **description**: a description for this unit test
+	- **testString**: string to test against using entry's regular expression
+	- **compareString**: string to compare resulting match to
+	- **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
+	- **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
+
+criteria|explanation|applicable target
+:-:|:-:|:-:
+`DOES_MATCH`|assert that the regex matches testString of unit test|`REGEX`
+`DOES_NOT_MATCH`|assert that the regex does not match testString of unit test|`REGEX`
+`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given testString of unit test, starts with compareString|`0` or capture group `#`
+`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given testString of unit test, ends with compareString|`0` or capture group `#`
+`CONTAINS`|assert that the regex match or selected capture group, <br/>given testString of unit test, contains compareString|`0` or capture group `#`
+`EQUALS`|assert that the regex match or selected capture group, <br/>given testString of unit test, equals compareString|`0` or capture group `#`
+`IS_NULL`|assert that the full match or selected capture group, <br/>given testString of unit test, does not match or capture anything|`0` or capture group `#`
+
+###Sample call:
+####cURL
+```php
+curl -X POST -H "Content-Type: application/json" -d '  {
+  "regex":"(\\w+)(2)?",
+  "testString":"bird is the word",
+  "flags":"g",
+  "delimiter":"@",
+  "title":"My awesome title",
+  "description":"My even more awesome description",
+  "permalinkFragment": "KItFip",
+  "author":"JohnDoe2",
+  "flavor":"pcre",
+  "unitTests":[
+    {
+      "description":"testing ok festering not ok",
+      "criteria":"DOES_NOT_MATCH",
+      "target":"REGEX",
+      "testString":"festering"
+    },
+    {
+      "description":"word should match",
+      "criteria":"DOES_MATCH",
+      "testString":"awesomelicious",
+      "target":"REGEX"
+    },
+    {
+      "description":"match starts with",
+      "criteria":"STARTS_WITH",
+      "testString":"bird",
+      "target":"0",
+      "compareString":"bird"
+    },
+    {
+      "description":"match ends with",
+      "criteria":"ENDS_WITH",
+      "testString":"poop",
+      "target":"0",
+      "compareString":"poop"
+    },
+    {
+      "description":"there should be a word in here somewhere",
+      "criteria":"CONTAINS",
+      "testString":"word",
+      "target":"0",
+      "compareString":"word"
+    },
+    {
+      "description":"bird is the word, for real",
+      "criteria":"EQUALS",
+      "testString":"bird is the word",
+      "target":"0",
+      "compareString":"bird is the word"
+    },
+    {
+      "description":"no result",
+      "criteria":"IS_NULL",
+      "testString":"fishing",
+      "target":"2",
+      "compareString":null
+    }
+  ]
+}' "https://regex101.com/api/library"
+```
+<details>
+  <summary>See this sample call in other languages</summary>
+  <p>
+
+####PHP
+```php
+<?php
+
+$curl = curl_init();
+
+$fields = array (
+  'regex' => '(\w+)(2)?',
+  'testString' => 'bird is the word',
+  'flags' => 'g',
+  'delimiter' => '@',
+  'title' => 'My awesome title',
+  'description' => 'My even more awesome description',
+  'permalinkFragment' => 'KItFip',
+  'author' => 'JohnDoe2',
+  'flavor' => 'pcre',
+  'unitTests' => 
+  array (
+    0 => 
+    array (
+      'description' => 'testing ok festering not ok',
+      'criteria' => 'DOES_NOT_MATCH',
+      'target' => 'REGEX',
+      'testString' => 'festering',
+    ),
+    1 => 
+    array (
+      'description' => 'word should match',
+      'criteria' => 'DOES_MATCH',
+      'testString' => 'awesomelicious',
+      'target' => 'REGEX',
+    ),
+    2 => 
+    array (
+      'description' => 'match starts with',
+      'criteria' => 'STARTS_WITH',
+      'testString' => 'bird',
+      'target' => '0',
+      'compareString' => 'bird',
+    ),
+    3 => 
+    array (
+      'description' => 'match ends with',
+      'criteria' => 'ENDS_WITH',
+      'testString' => 'poop',
+      'target' => '0',
+      'compareString' => 'poop',
+    ),
+    4 => 
+    array (
+      'description' => 'there should be a word in here somewhere',
+      'criteria' => 'CONTAINS',
+      'testString' => 'word',
+      'target' => '0',
+      'compareString' => 'word',
+    ),
+    5 => 
+    array (
+      'description' => 'bird is the word, for real',
+      'criteria' => 'EQUALS',
+      'testString' => 'bird is the word',
+      'target' => '0',
+      'compareString' => 'bird is the word',
+    ),
+    6 => 
+    array (
+      'description' => 'no result',
+      'criteria' => 'IS_NULL',
+      'testString' => 'fishing',
+      'target' => '2',
+      'compareString' => NULL,
+    ),
+  ),
+);
+
+curl_setopt_array($curl, array(
+  CURLOPT_URL => "https://regex101.com/api/library",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "POST",
+  CURLOPT_POSTFIELDS => json_encode($fields),
+  CURLOPT_HTTPHEADER => array(
+    "content-type: application/json"
+  ),
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+```
+####JavaScript
+```javascript
+var data = JSON.stringify({
+    "regex": "(\\w+)(2)?",
+    "testString": "bird is the word",
+    "flags": "g",
+    "delimiter": "@",
+    "title": "My awesome title",
+    "description": "My even more awesome description",
+    "permalinkFragment": "KItFip",
+    "author": "JohnDoe2",
+    "flavor": "pcre",
+    "unitTests": [{
+        "description": "testing ok festering not ok",
+        "criteria": "DOES_NOT_MATCH",
+        "target": "REGEX",
+        "testString": "festering"
+    }, {
+        "description": "word should match",
+        "criteria": "DOES_MATCH",
+        "testString": "awesomelicious",
+        "target": "REGEX"
+    }, {
+        "description": "match starts with",
+        "criteria": "STARTS_WITH",
+        "testString": "bird",
+        "target": "0",
+        "compareString": "bird"
+    }, {
+        "description": "match ends with",
+        "criteria": "ENDS_WITH",
+        "testString": "poop",
+        "target": "0",
+        "compareString": "poop"
+    }, {
+        "description": "there should be a word in here somewhere",
+        "criteria": "CONTAINS",
+        "testString": "word",
+        "target": "0",
+        "compareString": "word"
+    }, {
+        "description": "bird is the word, for real",
+        "criteria": "EQUALS",
+        "testString": "bird is the word",
+        "target": "0",
+        "compareString": "bird is the word"
+    }, {
+        "description": "no result",
+        "criteria": "IS_NULL",
+        "testString": "fishing",
+        "target": "2",
+        "compareString": null
+    }]
+});
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function() {
+    if (this.readyState === 4) {
+        console.log(this.responseText);
+    }
+});
+
+xhr.open("POST", "https://regex101.com/api/library");
+xhr.setRequestHeader("content-type", "application/json");
+
+xhr.send(data);
+```
+####nodeJS
+```js
+var http = require("https");
+
+var options = {
+  "method": "POST",
+  "hostname": "regex101.com",
+  "port": null,
+  "path": "/api/library",
+  "headers": {
+    "content-type": "application/json"
+  }
+};
+
+var req = http.request(options, function (res) {
+  var chunks = [];
+
+  res.on("data", function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on("end", function () {
+    var body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.write(JSON.stringify({ regex: '(\\w+)(2)?',
+  testString: 'bird is the word',
+  flags: 'g',
+  delimiter: '@',
+  title: 'My awesome title',
+  description: 'My even more awesome description',
+  "permalinkFragment": "KItFip",
+  author: 'JohnDoe2',
+  flavor: 'pcre',
+  unitTests: 
+   [ { description: 'testing ok festering not ok',
+       criteria: 'DOES_NOT_MATCH',
+       target: 'REGEX',
+       testString: 'festering' },
+     { description: 'word should match',
+       criteria: 'DOES_MATCH',
+       testString: 'awesomelicious',
+       target: 'REGEX' },
+     { description: 'match starts with',
+       criteria: 'STARTS_WITH',
+       testString: 'bird',
+       target: '0',
+       compareString: 'bird' },
+     { description: 'match ends with',
+       criteria: 'ENDS_WITH',
+       testString: 'poop',
+       target: '0',
+       compareString: 'poop' },
+     { description: 'there should be a word in here somewhere',
+       criteria: 'CONTAINS',
+       testString: 'word',
+       target: '0',
+       compareString: 'word' },
+     { description: 'bird is the word, for real',
+       criteria: 'EQUALS',
+       testString: 'bird is the word',
+       target: '0',
+       compareString: 'bird is the word' },
+     { description: 'no result',
+       criteria: 'IS_NULL',
+       testString: 'fishing',
+       target: '2',
+       compareString: null } ] }));
+req.end();
+```
+####Python
+```python
+import requests
+
+url = "https://regex101.com/api/library"
+
+payload = "{\n  \"regex\":\"\\\\w+\",\n  \"testString\":\"bird is the word\",\n  \"flags\":\"g\",\n  \"delimiter\":\"@\",\n  \"flavor\":\"pcre\",\n  \"title\":\"second title\",\n  \"permalinkFragment\": \"KItFip\",\n  \"description\":\"one two three four stuff\",\n  \"unitTests\":[\n    {\n      \"description\":\"testing ok festering not ok\",\n      \"criteria\":\"DOES_NOT_MATCH\",\n      \"target\":\"REGEX\",\n      \"testString\":\"festering\"\n    },\n    {\n      \"description\":\"word should match\",\n      \"criteria\":\"DOES_MATCH\",\n      \"testString\":\"awesomelicious\",\n      \"target\":\"REGEX\"\n    },\n    {\n      \"description\":\"match starts with\",\n      \"criteria\":\"STARTS_WITH\",\n      \"testString\":\"bird\",\n      \"target\":\"0\",\n      \"compareString\":\"bird\"\n    },\n    {\n      \"description\":\"match ends with\",\n      \"criteria\":\"ENDS_WITH\",\n      \"testString\":\"poop\",\n      \"target\":\"0\",\n      \"compareString\":\"poop\"\n    },\n    {\n      \"description\":\"there should be a word in here somewhere\",\n      \"criteria\":\"CONTAINS\",\n      \"testString\":\"word\",\n      \"target\":\"0\",\n      \"compareString\":\"word\"\n    },\n    {\n      \"description\":\"bird is the word, for real\",\n      \"criteria\":\"EQUALS\",\n      \"testString\":\"bird is the word\",\n      \"target\":\"0\",\n      \"compareString\":\"bird is the word\"\n    },\n    {\n      \"description\":\"no result\",\n      \"criteria\":\"IS_NULL\",\n      \"testString\":\"fishing\",\n      \"target\":\"0\",\n      \"compareString\":null\n    }\n  ]\n}"
+headers = {'content-type': 'application/json'}
+
+response = requests.request("POST", url, data=payload, headers=headers)
+
+print(response.text)
+```
+  </p>
+</details>
+
+###Success Response **`200`**
+
+```js
+{
+  ???
+}
+```
+###Error Response **`400`**
+
+```js
+{"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
+```
+<hr>
+
 ##✪ List and/or Search All Library Entries [⇧](#table-of-contents)
 >**This method requires authentication**.
 
