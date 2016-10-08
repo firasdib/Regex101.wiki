@@ -22,9 +22,9 @@ The oauth mechanism itself is beyond the purpose of API documentation.
     * [✪ List User Authored Entries](#-list-user-authored-entries-) » [[Required parameters](#required-parameters-11), Sample: [call](#sample-call-11), [success](#success-response-200-11), [error](#error-response-400-4)]
     * [✪ List All User Library Entries ](#-list-all-user-library-entries--) » [[Required parameters](#required-parameters-12), Sample: [call](#sample-call-12), [success](#success-response-200-12), [error](#error-response-400-5)]
     * [✪ Vote Library Entry Up or Down](#-vote-library-entry-up-or-down-) » [[Required parameters](#required-parameters-13), Sample: [call](#sample-call-13), [success](#success-response-200-13), [error](#error-response-400-401)]
-    * [✪ Publish a Library Entry ](#-publish-a-library-entry--) » [[Required parameters](#required-parameters-14), Sample: [call](#sample-call-14), [success](#success-response-200-14), [error](#error-response-400-6)]
-    * [✪ Update a Library Entry ](#-update-a-library-entry--) » [[Required parameters](#required-parameters-15), Sample: [call](#sample-call-15), [success](#success-response-200-15), [error](#error-response-400-7)]
-    * [✪ List and/or Search All Library Entries](#-list-andor-search-all-library-entries-) » [[Required parameters](#required-parameters-16), Sample: [call](#sample-call-16), [success](#success-response-200-16), [error](#error-response-400-8)]
+    * [✪ Publish a Library Entry ](#-publish-a-library-entry--) » [[Required parameters](#required-parameters-14), Sample: [call](#sample-call-14), [success](#success-response-200-14), [error](#error-response-400-7)]
+    * [✪ Update a Library Entry ](#-update-a-library-entry--) » [[Required parameters](#required-parameters-15), Sample: [call](#sample-call-15), [success](#success-response-200-15), [error](#error-response-400-8)]
+    * [✪ List and/or Search All Library Entries](#-list-andor-search-all-library-entries-) » [[Required parameters](#required-parameters-16), Sample: [call](#sample-call-16), [success](#success-response-200-16), [error](#error-response-400-9)]
 
 #✦ Public Methods
 
@@ -3269,7 +3269,7 @@ print(response.text)
 
 ```js
 {
-  ???
+  {"deleteCode":null,"permalinkFragment":"KItFip","version":3,"isLibraryEntry":true}
 }
 ```
 ###Error Response **`400`**
