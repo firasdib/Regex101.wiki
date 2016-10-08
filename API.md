@@ -4,28 +4,175 @@ There are a number of methods available to you via the API. Some methods require
 
 The oauth mechanism itself is beyond the purpose of API documentation.
 
-#Table of Contents
+Table of Contents
+=================
 
+  * [Regex101.com API Methods](#regex101com-api-methods)
   * [✦ Public Methods](#-public-methods)
-    * [✪ Retrieve an Entry](#-retrieve-an-entry-) » [[Required parameters](#required-parameters), Sample: [call](#sample-call), [success](#success-response-200), [error](#error-response-404)]
-    * [✪ Delete an Entry](#-delete-an-entry-) » [[Required parameters](#required-parameters-1), Sample: [call](#sample-call-1), [success](#success-response-200-1), [error](#error-response-400)]
-    * [✪ Create an Entry](#-create-an-entry-) » [[Required parameters](#required-parameters-2), Sample: [call](#sample-call-2), [success](#success-response-200-2), [error](#error-response-400-1)]
-    * [✪ Update an Entry](#-update-an-entry-) » [[Required parameters](#required-parameters-3), Sample: [call](#sample-call-3), [success](#success-response-200-3), [error](#error-response-400403)]
+    * [✪ List and/or Search All Library Entries](#-list-andor-search-all-library-entries-) » [[Required Parameters](#required-parameters), Sample: [call](#sample-call), [success](#success-response-200), [error](#error-response-400)]
+    * [✪ Retrieve an Entry](#-retrieve-an-entry-) » [[Required parameters](#required-parameters-1), Sample: [call](#sample-call-1), [success](#success-response-200-1), [error](#error-response-404)]
+    * [✪ Delete an Entry](#-delete-an-entry-) » [[Required Parameters](#required-parameters-2), Sample: [call](#sample-call-2), [success](#success-response-200-2), [error](#error-response-400-1)]
+    * [✪ Create an Entry](#-create-an-entry-) » [[Required Parameters](#required-parameters-3), Sample: [call](#sample-call-3), [success](#success-response-200-3), [error](#error-response-400-2)]
+    * [✪ Update an Entry](#-update-an-entry-) » [[Required Parameters](#required-parameters-4), Sample: [call](#sample-call-4), [success](#success-response-200-4), [error](#error-response-400403)]
   * [✦ Authenticated methods](#-authenticated-methods)
-    * [✪ Edit Entry Tags](#-edit-entry-tags-) » [[Required parameters](#required-parameters-4), Sample: [call](#sample-call-4), [success](#success-response-200-4), [error](#error-response-404-1)]
-    * [✪ Edit Entry Title](#-edit-entry-title-) » [[Required parameters](#required-parameters-5), Sample: [call](#sample-call-5), [success](#success-response-200-5), [error](#error-response-400404)]
-    * [✪ Lock or Unlock Entry](#-lock-or-unlock-entry-) » [[Required parameters](#required-parameters-6), Sample: [call](#sample-call-6), [success](#success-response-200-6), [error](#error-response-400403-1)]
-    * [✪ Mark or Unmark Entry as Favorite](#-mark-or-unmark-entry-as-favorite-) » [[Required parameters](#required-parameters-7), Sample: [call](#sample-call-7), [success](#success-response-200-7), [error](#error-response-400-2)]
-    * [✪ Mark or Unmark Entry as Private](#-mark-or-unmark-entry-as-private-) » [[Required parameters](#required-parameters-8), Sample: [call](#sample-call-8), [success](#success-response-200-8), [error](#error-response-400403-2)]
-    * [✪ List All User Entries](#-list-all-user-entries-) » [[Required parameters](#required-parameters-9), Sample: [call](#sample-call-9), [success](#success-response-200-9), [error](#error-response-400-3)]
-    * [✪ List User Favorite Entries](#-list-user-favorite-entries-) » [[Required parameters](#required-parameters-10), Sample: [call](#sample-call-10), [success](#success-response-200-10), [error](#error-response-404-2)]
-    * [✪ List User Authored Entries](#-list-user-authored-entries-) » [[Required parameters](#required-parameters-11), Sample: [call](#sample-call-11), [success](#success-response-200-11), [error](#error-response-400-4)]
-    * [✪ List All User Library Entries ](#-list-all-user-library-entries--) » [[Required parameters](#required-parameters-12), Sample: [call](#sample-call-12), [success](#success-response-200-12), [error](#error-response-400-5)]
-    * [✪ Vote Library Entry Up or Down](#-vote-library-entry-up-or-down-) » [[Required parameters](#required-parameters-13), Sample: [call](#sample-call-13), [success](#success-response-200-13), [error](#error-response-400-401)]
-    * [✪ Publish a Library Entry ](#-publish-a-library-entry--) » [[Required parameters](#required-parameters-14), Sample: [call](#sample-call-14), [success](#success-response-200-14), [error](#error-response-400-7)]
-    * [✪ List and/or Search All Library Entries](#-list-andor-search-all-library-entries-) » [[Required parameters](#required-parameters-15), Sample: [call](#sample-call-15), [success](#success-response-200-15), [error](#error-response-400-8)]
+    * [✪ Edit Entry Tags](#-edit-entry-tags-) » [[Required Parameters](#required-parameters-5), Sample: [call](#sample-call-5), [success](#success-response-200-5), [error](#error-response-404-1)]
+    * [✪ Edit Entry Title](#-edit-entry-title-) » [[Required Parameters](#required-parameters-6), Sample: [call](#sample-call-6), [success](#success-response-200-6), [error](#error-response-400404)]
+    * [✪ Lock or Unlock Entry](#-lock-or-unlock-entry-) » [[Required Parameters](#required-parameters-7), Sample: [call](#sample-call-7), [success](#success-response-200-7), [error](#error-response-400403-1)]
+    * [✪ Mark or Unmark Entry as Favorite](#-mark-or-unmark-entry-as-favorite-) » [[Required Parameters](#required-parameters-8), Sample: [call](#sample-call-8), [success](#success-response-200-8), [error](#error-response-400-3)]
+    * [✪ Mark or Unmark Entry as Private](#-mark-or-unmark-entry-as-private-) » [[Required Parameters](#required-parameters-9), Sample: [call](#sample-call-9), [success](#success-response-200-9), [error](#error-response-400403-2)]
+    * [✪ List All User Entries](#-list-all-user-entries-) » [[Required Parameters](#required-parameters-10), Sample: [call](#sample-call-10), [success](#success-response-200-10), [error](#error-response-400-4)]
+    * [✪ List User Favorite Entries](#-list-user-favorite-entries-) » [[Required Parameters](#required-parameters-11), Sample: [call](#sample-call-11), [success](#success-response-200-11), [error](#error-response-400-5)]
+    * [✪ List User Authored Entries](#-list-user-authored-entries-) » [[Required Parameters](#required-parameters-12), Sample: [call](#sample-call-12), [success](#success-response-200-12), [error](#error-response-400-6)]
+    * [✪ List All User Library Entries](#-list-all-user-library-entries--) » [[Required Parameters](#required-parameters-13), Sample: [call](#sample-call-13), [success](#success-response-200-13), [error](#error-response-400-7)]
+    * [✪ Vote Library Entry Up or Down](#-vote-library-entry-up-or-down-) » [[Required Parameters](#required-parameters-14), Sample: [call](#sample-call-14), [success](#success-response-200-14), [error](#error-response-400-401)]
+    * [✪ Publish a Library Entry](#-publish-a-library-entry--) » [[Required Parameters](#required-parameters-15), Sample: [call](#sample-call-15), [success](#success-response-200-15), [error](#error-response-400-8)]
+
 
 #✦ Public Methods
+
+##✪ List and/or Search All Library Entries [⇧](#table-of-contents)
+
+URL|Method
+:-:|:-:|:-:
+/api/library/**page#**|GET
+/api/library/1?**search**=keyword+here&**order**=MOST_POINTS&**filterFlavors**=pcre|GET
+###Required Parameters:
+
+- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
+
+###Optional Parameters:
+
+- **search**: desired search keywords
+	- *Note:* this changes returned page numbers, i.e. only search results are returned
+- **order**: order results, values can be `MOST_POINTS`,`MOST_RECENT`,`LEAST_POINTS`<br/>
+- **filterFlavors**: filter results by flavor: `pcre`, `javascript`, `golang`, `python`
+	- *Note:* flavors can be combined
+
+###Sample call:
+####cURL
+```php
+curl -X GET "https://regex101.com/api/library/1/?search=awesome+title"
+```
+<details>
+  <summary>See this sample call in other languages</summary>
+  <p>
+
+####PHP
+```php
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, array(
+  CURLOPT_URL => "https://regex101.com/api/library/1/?search=awesome%20title",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "GET",
+));
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+```
+####JavaScript
+```javascript
+var data = null;
+
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+
+xhr.addEventListener("readystatechange", function() {
+    if (this.readyState === 4) {
+        console.log(this.responseText);
+    }
+});
+
+xhr.open("GET", "https://regex101.com/api/library/1/?search=awesome%20title");
+
+xhr.send(data);
+```
+####nodeJS
+```js
+var http = require("https");
+
+var options = {
+  "method": "GET",
+  "hostname": "regex101.com",
+  "port": null,
+  "path": "/api/library/1/?search=awesome%20title",
+  "headers": {}
+};
+
+var req = http.request(options, function (res) {
+  var chunks = [];
+
+  res.on("data", function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on("end", function () {
+    var body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.end();
+```
+####Python
+```python
+import requests
+
+url = "https://regex101.com/api/library/1/"
+
+querystring = {"search":"awesome title"}
+
+response = requests.request("GET", url, params=querystring)
+
+print(response.text)
+```
+  </p>
+</details>
+
+###Success Response **`200`**
+
+```js
+{
+  "data": [
+    {
+      "title": "My awesome title",
+      "description": "My even more awesome description",
+      "dateModified": "2016-10-07T03:46:35.000Z",
+      "author": "JohnDoe2",
+      "regex": "(\\w+)(2)?",
+      "delimiter": "@",
+      "flavor": "pcre",
+      "flags": "g",
+      "version": 1,
+      "permalinkFragment": "YtA4hF",
+      "upvotes": 0,
+      "downvotes": 0,
+      "userVote": null
+    }
+  ],
+  "page": 1,
+  "pages": 1
+}
+```
+###Error Response **`400`**
+
+```js
+{"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
+```
 
 ##✪ Retrieve an Entry [⇧](#table-of-contents)
 
@@ -1872,7 +2019,6 @@ print(response.text)
       "flavor": "pcre",
       "dateAdded": "2016-10-05T23:48:33.000Z",
       "title": "API documentation sample",
-      "user_data_id": 26946,
       "isFavorite": true,
       "deleteCode": "00f0lICHYn0J0Q000TVxXKdR",
       "isLibraryEntry": true,
@@ -2025,7 +2171,6 @@ print(response.text)
       "flavor": "pcre",
       "dateAdded": "2016-10-05T23:48:33.000Z",
       "title": "API documentation sample",
-      "user_data_id": 26946,
       "isFavorite": true,
       "deleteCode": "00f0lICHYn0J0Q000TVxXKdR",
       "isLibraryEntry": true,
@@ -2177,7 +2322,6 @@ print(response.text)
       "flavor": "pcre",
       "dateAdded": "2016-10-07T03:46:35.000Z",
       "title": "look ma, no hands",
-      "user_data_id": 27113,
       "isFavorite": false,
       "deleteCode": "00f0lICHYn0J0Q000TVxXKdR",
       "isLibraryEntry": true,
@@ -2199,7 +2343,6 @@ print(response.text)
       "flavor": "pcre",
       "dateAdded": "2016-10-05T13:05:10.000Z",
       "title": null,
-      "user_data_id": 26861,
       "isFavorite": false,
       "deleteCode": "00f0lICHYn0J0Q000TVxXKdR",
       "isLibraryEntry": false,
@@ -2347,7 +2490,6 @@ print(response.text)
       "flavor": "pcre",
       "dateAdded": "2016-10-07T03:46:35.000Z",
       "title": null,
-      "user_data_id": 27113,
       "isFavorite": false,
       "deleteCode": "00f0lICHYn0J0Q000TVxXKdR",
       "isLibraryEntry": true,
@@ -2365,7 +2507,6 @@ print(response.text)
       "flavor": "pcre",
       "dateAdded": "2016-10-05T23:48:33.000Z",
       "title": "API documentation sample",
-      "user_data_id": 26946,
       "isFavorite": false,
       "deleteCode": "00f0lICHYn0J0Q000TVxXKdR",
       "isLibraryEntry": true,
@@ -2897,151 +3038,6 @@ print(response.text)
 {"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
 ```
 <hr>
-
-##✪ List and/or Search All Library Entries [⇧](#table-of-contents)
->**This method requires authentication**.
-
-URL|Method
-:-:|:-:|:-:
-/api/library/**page#**|GET
-/api/library/1?**search**=keyword+here&**order**=MOST_POINTS&**filterFlavors**=pcre|GET
-###Required Parameters:
-
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
-
-###Optional Parameters:
-
-- **search**: desired search keywords
-	- *Note:* this changes returned page numbers, i.e. only search results are returned
-- **order**: order results, values can be `MOST_POINTS`,`MOST_RECENT`,`LEAST_POINTS`<br/>
-- **filterFlavors**: filter results by flavor: `pcre`, `javascript`, `golang`, `python`
-	- *Note:* flavors can be combined
-
-###Sample call:
-####cURL
-```php
-curl -X GET "https://regex101.com/api/library/1/?search=awesome+title"
-```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
-
-####PHP
-```php
-<?php
-
-$curl = curl_init();
-
-curl_setopt_array($curl, array(
-  CURLOPT_URL => "https://regex101.com/api/library/1/?search=awesome%20title",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_ENCODING => "",
-  CURLOPT_MAXREDIRS => 10,
-  CURLOPT_TIMEOUT => 30,
-  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-  CURLOPT_CUSTOMREQUEST => "GET",
-));
-
-$response = curl_exec($curl);
-$err = curl_error($curl);
-
-curl_close($curl);
-
-if ($err) {
-  echo "cURL Error #:" . $err;
-} else {
-  echo $response;
-}
-```
-####JavaScript
-```javascript
-var data = null;
-
-var xhr = new XMLHttpRequest();
-xhr.withCredentials = true;
-
-xhr.addEventListener("readystatechange", function() {
-    if (this.readyState === 4) {
-        console.log(this.responseText);
-    }
-});
-
-xhr.open("GET", "https://regex101.com/api/library/1/?search=awesome%20title");
-
-xhr.send(data);
-```
-####nodeJS
-```js
-var http = require("https");
-
-var options = {
-  "method": "GET",
-  "hostname": "regex101.com",
-  "port": null,
-  "path": "/api/library/1/?search=awesome%20title",
-  "headers": {}
-};
-
-var req = http.request(options, function (res) {
-  var chunks = [];
-
-  res.on("data", function (chunk) {
-    chunks.push(chunk);
-  });
-
-  res.on("end", function () {
-    var body = Buffer.concat(chunks);
-    console.log(body.toString());
-  });
-});
-
-req.end();
-```
-####Python
-```python
-import requests
-
-url = "https://regex101.com/api/library/1/"
-
-querystring = {"search":"awesome title"}
-
-response = requests.request("GET", url, params=querystring)
-
-print(response.text)
-```
-  </p>
-</details>
-
-###Success Response **`200`**
-
-```js
-{
-  "data": [
-    {
-      "title": "My awesome title",
-      "description": "My even more awesome description",
-      "dateModified": "2016-10-07T03:46:35.000Z",
-      "author": "JohnDoe2",
-      "regex": "(\\w+)(2)?",
-      "delimiter": "@",
-      "flavor": "pcre",
-      "flags": "g",
-      "version": 1,
-      "permalinkFragment": "YtA4hF",
-      "upvotes": 0,
-      "downvotes": 0,
-      "userVote": null
-    }
-  ],
-  "page": 1,
-  "pages": 1
-}
-```
-###Error Response **`400`**
-
-```js
-{"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
-```
 
 #Contact
 If you bump into any errors while using the API, please [open a new GitHub issue](https://github.com/firasdib/Regex101/issues/new).
