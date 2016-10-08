@@ -3269,7 +3269,7 @@ print(response.text)
 
 ```js
 {
-  {"deleteCode":null,"permalinkFragment":"KItFip","version":3,"isLibraryEntry":true}
+"deleteCode":null,"permalinkFragment":"KItFip","version":3,"isLibraryEntry":true
 }
 ```
 ###Error Response **`400`**
