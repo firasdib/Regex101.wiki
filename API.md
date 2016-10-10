@@ -517,15 +517,15 @@ golang|`` ` ``
   - **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
   - **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
 
-criteria|explanation|applicable target
+criteria|explanation<br>(**given regex executed on** testString **of unit test**)|applicable target
 :-:|:-:|:-:
-`DOES_MATCH`|assert that the regex matches testString of unit test|`REGEX`
-`DOES_NOT_MATCH`|assert that the regex does not match testString of unit test|`REGEX`
-`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *starts with* **compareString**|`0` or capture group `#`
-`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *ends with* **compareString**|`0` or capture group `#`
-`CONTAINS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *contains* **compareString**|`0` or capture group `#`
-`EQUALS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *equals* **compareString**|`0` or capture group `#`
-`IS_NULL`|assert that the full match or selected capture group, <br/>given **testString** of unit test, *does not match* or capture anything|`0` or capture group `#`
+`DOES_MATCH`|assert that the regex *matches* the whole input|`REGEX`
+`DOES_NOT_MATCH`|assert that the regex *does not match* the whole input|`REGEX`
+`STARTS_WITH`|assert that the target *starts with* **compareString**|`0` or capture group `#`
+`ENDS_WITH`|assert that the target *ends with* **compareString**|`0` or capture group `#`
+`CONTAINS`|assert that the target *contains* **compareString**|`0` or capture group `#`
+`EQUALS`|assert that the target *equals* **compareString**|`0` or capture group `#`
+`IS_NULL`|assert that the target *does not participate in match*|capture group `#`
 
 ### Sample calls
 
@@ -866,15 +866,15 @@ URL|Method|content-type
   - **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
   - **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
 
-criteria|explanation|applicable target
+criteria|explanation<br>(**given regex executed on** testString **of unit test**)|applicable target
 :-:|:-:|:-:
-`DOES_MATCH`|assert that the regex matches testString of unit test|`REGEX`
-`DOES_NOT_MATCH`|assert that the regex does not match testString of unit test|`REGEX`
-`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *starts with* **compareString**|`0` or capture group `#`
-`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *ends with* **compareString**|`0` or capture group `#`
-`CONTAINS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *contains* **compareString**|`0` or capture group `#`
-`EQUALS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *equals* **compareString**|`0` or capture group `#`
-`IS_NULL`|assert that the full match or selected capture group, <br/>given **testString** of unit test, *does not match* or capture anything|`0` or capture group `#`
+`DOES_MATCH`|assert that the regex *matches* the whole input|`REGEX`
+`DOES_NOT_MATCH`|assert that the regex *does not match* the whole input|`REGEX`
+`STARTS_WITH`|assert that the target *starts with* **compareString**|`0` or capture group `#`
+`ENDS_WITH`|assert that the target *ends with* **compareString**|`0` or capture group `#`
+`CONTAINS`|assert that the target *contains* **compareString**|`0` or capture group `#`
+`EQUALS`|assert that the target *equals* **compareString**|`0` or capture group `#`
+`IS_NULL`|assert that the target *does not participate in match*|capture group `#`
 
 ### Sample calls
 
@@ -2697,15 +2697,15 @@ This method will return a `permalinkFragment` which is the entry's unique ID wit
   - **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
   - **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
 
-criteria|explanation|applicable target
+criteria|explanation<br>(**given regex executed on** testString **of unit test**)|applicable target
 :-:|:-:|:-:
-`DOES_MATCH`|assert that the regex matches testString of unit test|`REGEX`
-`DOES_NOT_MATCH`|assert that the regex does not match testString of unit test|`REGEX`
-`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *starts with* **compareString**|`0` or capture group `#`
-`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *ends with* **compareString**|`0` or capture group `#`
-`CONTAINS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *contains* **compareString**|`0` or capture group `#`
-`EQUALS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *equals* **compareString**|`0` or capture group `#`
-`IS_NULL`|assert that the full match or selected capture group, <br/>given **testString** of unit test, *does not match* or capture anything|`0` or capture group `#`
+`DOES_MATCH`|assert that the regex *matches* the whole input|`REGEX`
+`DOES_NOT_MATCH`|assert that the regex *does not match* the whole input|`REGEX`
+`STARTS_WITH`|assert that the target *starts with* **compareString**|`0` or capture group `#`
+`ENDS_WITH`|assert that the target *ends with* **compareString**|`0` or capture group `#`
+`CONTAINS`|assert that the target *contains* **compareString**|`0` or capture group `#`
+`EQUALS`|assert that the target *equals* **compareString**|`0` or capture group `#`
+`IS_NULL`|assert that the target *does not participate in match*|capture group `#`
 
 ### Sample calls
 
