@@ -206,7 +206,7 @@ print(response.text)
 
 ### Error Response (HTTP 400)
 ```json
-{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
+{ "error": "<error-message> (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
 
 
@@ -836,7 +836,7 @@ print(response.text)
 
 ### Error Response (HTTP 400)
 ```json
-{ "error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
+{ "error": "<error-message> (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
 ```
 
 
@@ -1208,7 +1208,7 @@ print(response.text)
 
 ### Error Response (HTTP 400 or HTTP 403)
 ```json
-{ "error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
+{ "error": "<error-message> (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
 ```
 
 
@@ -1351,7 +1351,7 @@ print(response.text)
 
 ### Error Response (HTTP 404)
 ```json
-{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
+{ "error": "<error-message> (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
 
 
@@ -1486,7 +1486,7 @@ print(response.text)
 
 ### Error Response (HTTP 400 or HTTP 404)
 ```json
-{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
+{ "error": "<error-message> (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
 
 
@@ -1620,7 +1620,7 @@ print(response.text)
 
 ### Error Response (HTTP 400 or HTTP 403)
 ```json
-{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
+{ "error": "<error-message> (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
 
 
@@ -1755,7 +1755,7 @@ print(response.text)
 
 ### Error Response (HTTP 400)
 ```json
-{ "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)" }
+{ "error": "<error-message> (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)" }
 ```
 
 
@@ -1890,7 +1890,7 @@ print(response.text)
 
 ### Error Response (HTTP 400 or HTTP 403)
 ```json
-{ "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)" }
+{ "error": "<error-message> (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)" }
 ```
 
 
@@ -2042,7 +2042,7 @@ print(response.text)
 
 ### Error Response (HTTP 400)
 ```json
-{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
+{ "error": "<error-message> (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
 
 
@@ -2194,7 +2194,7 @@ print(response.text)
 
 ### Error Response (HTTP 400)
 ```json
-{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
+{ "error": "<error-message> (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
 
 
@@ -2364,7 +2364,7 @@ print(response.text)
 
 ### Error Response (HTTP 400)
 ```json
-{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
+{ "error": "<error-message> (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
 
 
@@ -2530,7 +2530,7 @@ print(response.text)
 
 ### Error Response (HTTP 400)
 ```json
-{ "error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
+{ "error": "<error-message> (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
 ```
 
 
@@ -2664,7 +2664,7 @@ print(response.text)
 
 ### Error Response (HTTP 400 or HTTP 401)
 ```json
-{ "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)" }
+{ "error": "<error-message> (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)" }
 ```
 
 
@@ -3036,5 +3036,5 @@ print(response.text)
 
 ### Error Response (HTTP 400)
 ```json
-{ "error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
+{ "error": "<error-message> (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
 ```
