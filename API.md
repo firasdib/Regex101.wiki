@@ -1,66 +1,99 @@
-#Regex101.com API Methods
+# [Regex101.com](https://regex101.com) API Methods
 
-There are a number of methods available to you via the API. Some methods require you to authenticate first. Authentication can be initiated via a call to `https://regex101.com/connect/[provider]`, where `/[provider]` can be `/github`, `/google`, or `/twitter`.
+There are a number of methods available to you via the public API of [regex101.com](https://regex101.com).
+Some methods require you to authenticate first.
+Authentication can be initiated via a call to `https://regex101.com/connect/[provider]`, where `[provider]` can be `github`, `google`, or `twitter`.
+The OAuth mechanism itself is beyond the purpose of API documentation.
 
-The oauth mechanism itself is beyond the purpose of API documentation.
+*If you bump into any errors while using the API, please [open a new GitHub issue](https://github.com/firasdib/Regex101/issues/new).*
 
 Table of Contents
 =================
 
-  * [Regex101.com API Methods](#regex101com-api-methods)
-  * [✦ Public Methods](#-public-methods)
-    * [✪ List and/or Search All Library Entries](#-list-andor-search-all-library-entries-) » [[Required Parameters](#required-parameters), Sample: [call](#sample-call), [success](#success-response-200), [error](#error-response-400)]
-    * [✪ Retrieve an Entry](#-retrieve-an-entry-) » [[Required parameters](#required-parameters-1), Sample: [call](#sample-call-1), [success](#success-response-200-1), [error](#error-response-404)]
-    * [✪ Delete an Entry](#-delete-an-entry-) » [[Required Parameters](#required-parameters-2), Sample: [call](#sample-call-2), [success](#success-response-200-2), [error](#error-response-400-1)]
-    * [✪ Create an Entry](#-create-an-entry-) » [[Required Parameters](#required-parameters-3), Sample: [call](#sample-call-3), [success](#success-response-200-3), [error](#error-response-400-2)]
-    * [✪ Update an Entry](#-update-an-entry-) » [[Required Parameters](#required-parameters-4), Sample: [call](#sample-call-4), [success](#success-response-200-4), [error](#error-response-400403)]
-  * [✦ Authenticated methods](#-authenticated-methods)
-    * [✪ Edit Entry Tags](#-edit-entry-tags-) » [[Required Parameters](#required-parameters-5), Sample: [call](#sample-call-5), [success](#success-response-200-5), [error](#error-response-404-1)]
-    * [✪ Edit Entry Title](#-edit-entry-title-) » [[Required Parameters](#required-parameters-6), Sample: [call](#sample-call-6), [success](#success-response-200-6), [error](#error-response-400404)]
-    * [✪ Lock or Unlock Entry](#-lock-or-unlock-entry-) » [[Required Parameters](#required-parameters-7), Sample: [call](#sample-call-7), [success](#success-response-200-7), [error](#error-response-400403-1)]
-    * [✪ Mark or Unmark Entry as Favorite](#-mark-or-unmark-entry-as-favorite-) » [[Required Parameters](#required-parameters-8), Sample: [call](#sample-call-8), [success](#success-response-200-8), [error](#error-response-400-3)]
-    * [✪ Mark or Unmark Entry as Private](#-mark-or-unmark-entry-as-private-) » [[Required Parameters](#required-parameters-9), Sample: [call](#sample-call-9), [success](#success-response-200-9), [error](#error-response-400403-2)]
-    * [✪ List All User Entries](#-list-all-user-entries-) » [[Required Parameters](#required-parameters-10), Sample: [call](#sample-call-10), [success](#success-response-200-10), [error](#error-response-400-4)]
-    * [✪ List User Favorite Entries](#-list-user-favorite-entries-) » [[Required Parameters](#required-parameters-11), Sample: [call](#sample-call-11), [success](#success-response-200-11), [error](#error-response-400-5)]
-    * [✪ List User Authored Entries](#-list-user-authored-entries-) » [[Required Parameters](#required-parameters-12), Sample: [call](#sample-call-12), [success](#success-response-200-12), [error](#error-response-400-6)]
-    * [✪ List All User Library Entries](#-list-all-user-library-entries--) » [[Required Parameters](#required-parameters-13), Sample: [call](#sample-call-13), [success](#success-response-200-13), [error](#error-response-400-7)]
-    * [✪ Vote Library Entry Up or Down](#-vote-library-entry-up-or-down-) » [[Required Parameters](#required-parameters-14), Sample: [call](#sample-call-14), [success](#success-response-200-14), [error](#error-response-400-401)]
-    * [✪ Publish a Library Entry](#-publish-a-library-entry--) » [[Required Parameters](#required-parameters-15), Sample: [call](#sample-call-15), [success](#success-response-200-15), [error](#error-response-400-8)]
+  * [Public Methods](#public-methods)
+    * [List and/or Search All Library Entries](#list-andor-search-all-library-entries-) »
+      ([parameters](#required-parameters);
+      samples: [call](#sample-calls), [success](#success-response-http-200), [error](#error-response-http-400))
+    * [Retrieve an Entry](#retrieve-an-entry-) »
+      ([parameters](#required-parameters-1);
+      samples: [call](#sample-calls-1), [success](#success-response-http-200-1), [error](#error-response-http-404))
+    * [Delete an Entry](#delete-an-entry-) »
+      ([parameters](#required-parameters-2);
+      samples: [call](#sample-calls-2), [success](#success-response-http-200-2), [error](#error-response-http-400-1))
+    * [Create an Entry](#create-an-entry-) »
+      ([parameters](#required-parameters-3);
+      samples: [call](#sample-calls-3), [success](#success-response-http-200-3), [error](#error-response-http-400-2))
+    * [Update an Entry](#update-an-entry-) »
+      ([parameters](#required-parameters-4);
+      samples: [call](#sample-calls-4), [success](#success-response-http-200-4), [error](#error-response-http-400-or-http-403))
+  * [Authenticated methods](#authenticated-methods)
+    * [Edit Entry Tags](#edit-entry-tags-) »
+      ([parameters](#required-parameters-5);
+      samples: [call](#sample-calls-5), [success](#success-response-http-200-5), [error](#error-response-http-404-1))
+    * [Edit Entry Title](#edit-entry-title-) »
+      ([parameters](#required-parameters-6);
+      samples: [call](#sample-calls-6), [success](#success-response-http-200-6), [error](#error-response-http-400-or-http-404))
+    * [Lock or Unlock Entry](#lock-or-unlock-entry-) »
+      ([parameters](#required-parameters-7);
+      samples: [call](#sample-calls-7), [success](#success-response-http-200-7), [error](#error-response-http-400-or-http-403-1))
+    * [Mark or Unmark Entry as Favorite](#mark-or-unmark-entry-as-favorite-) »
+      ([parameters](#required-parameters-8);
+      samples: [call](#sample-calls-8), [success](#success-response-http-200-8), [error](#error-response-http-400-3))
+    * [Mark or Unmark Entry as Private](#mark-or-unmark-entry-as-private-) »
+      ([parameters](#required-parameters-9);
+      samples: [call](#sample-calls-9), [success](#success-response-http-200-9), [error](#error-response-http-400-or-403-2))
+    * [List All User Entries](#list-all-user-entries-) »
+      ([parameters](#required-parameters-10);
+      samples: [call](#sample-calls-10), [success](#success-response-http-200-10), [error](#error-response-http-400-4))
+    * [List User Favorite Entries](#list-user-favorite-entries-) »
+      ([parameters](#required-parameters-11);
+      samples: [call](#sample-calls-11), [success](#success-response-http-200-11), [error](#error-response-http-400-5))
+    * [List User Authored Entries](#list-user-authored-entries-) »
+      ([parameters](#required-parameters-12);
+      samples: [call](#sample-calls-12), [success](#success-response-http-200-12), [error](#error-response-http-400-6))
+    * [List All User Library Entries](#list-all-user-library-entries--) »
+      ([parameters](#required-parameters-13);
+      samples: [call](#sample-calls-13), [success](#success-response-http-200-13), [error](#error-response-http-400-7))
+    * [Vote Library Entry Up or Down](#vote-library-entry-up-or-down-) »
+      ([parameters](#required-parameters-14);
+      samples: [call](#sample-calls-14), [success](#success-response-http-200-14), [error](#error-response-http-400-or-http-401))
+    * [Publish a Library Entry](#publish-a-library-entry--) »
+      ([parameters](#required-parameters-15);
+      samples: [call](#sample-calls-15), [success](#success-response-http-200-15), [error](#error-response-http-400-8))
 
 
-#✦ Public Methods
 
-##✪ List and/or Search All Library Entries [⇧](#table-of-contents)
+# Public Methods
+
+
+## List and/or Search All Library Entries [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method
 :-:|:-:|:-:
 /api/library/**page#**|GET
 /api/library/1?**search**=keyword+here&**order**=MOST_POINTS&**filterFlavors**=pcre|GET
-###Required Parameters:
 
+### Required Parameters:
 - **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
-###Optional Parameters:
+### Optional Parameters:
+- **search**: desired search keywords  
+  *Note*: this changes returned page numbers, i.e. only search results are returned
+- **order**: order results, values can be `MOST_POINTS`,`MOST_RECENT`,`LEAST_POINTS`
+- **filterFlavors**: filter results by flavor: `pcre`, `javascript`, `golang`, `python`  
+  *Note*: flavors can be combined
 
-- **search**: desired search keywords
-	- *Note:* this changes returned page numbers, i.e. only search results are returned
-- **order**: order results, values can be `MOST_POINTS`,`MOST_RECENT`,`LEAST_POINTS`<br/>
-- **filterFlavors**: filter results by flavor: `pcre`, `javascript`, `golang`, `python`
-	- *Note:* flavors can be combined
+### Sample calls
 
-###Sample call:
-####cURL
+#### cURL
 ```php
 curl -X GET "https://regex101.com/api/library/1/?search=awesome+title"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -84,7 +117,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = null;
 
@@ -101,7 +135,8 @@ xhr.open("GET", "https://regex101.com/api/library/1/?search=awesome%20title");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -128,7 +163,8 @@ var req = http.request(options, function (res) {
 
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -140,12 +176,11 @@ response = requests.request("GET", url, params=querystring)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
+### Success Response (HTTP 200)
+```json
 {
   "data": [
     {
@@ -168,40 +203,38 @@ print(response.text)
   "pages": 1
 }
 ```
-###Error Response **`400`**
 
-```js
-{"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
+### Error Response (HTTP 400)
+```json
+{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
 
-##✪ Retrieve an Entry [⇧](#table-of-contents)
+
+<hr>
+## Retrieve an Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method
 :-:|:-:
 /api/regex/**uniqueID**/**revision**|GET
 
-###Required parameters:
-
+### Required parameters:
 - **uniqueID**: entry's unique ID
 - **revision**: entry's revision number
 
-###Optional Parameters:
-
+### Optional Parameters:
 none
 
-###Sample call:
+### Sample calls
 
-####cURL
+#### cURL
 ```php
 curl -X GET "https://regex101.com/api/regex/AaKDTO/1"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
-####PHP
-```php
-<?php
 
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
+```php
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -225,7 +258,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = null;
 
@@ -242,7 +276,8 @@ xhr.open("GET", "https://regex101.com/api/regex/AaKDTO/1");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -269,7 +304,8 @@ var req = http.request(options, function (res) {
 
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -279,12 +315,11 @@ response = requests.request("GET", url)
 
 print(response.text)
 ```
-   </p>
-</details>
 
-###Success Response: **`200`**
+</p></details>
 
-```js
+### Success Response (HTTP 200)
+```json
 {
   "regex": "testing \\w+",
   "testString": "testing retrieval",
@@ -307,30 +342,28 @@ print(response.text)
 }
 ```
 
-###Error response: **`404`**
-
-```js
-{"error":"Regex does not exist (/r/AaKDTO/1) (Error Id: 5b30f207-a459-40b4-812a-f7213b2efee5)"}
+### Error Response (HTTP 404)
+```json
+{ "error": "Regex does not exist (/r/AaKDTO/1) (Error Id: 5b30f207-a459-40b4-812a-f7213b2efee5)" }
 ```
+
+
 <hr>
-
-##✪ Delete an Entry [⇧](#table-of-contents)
-
+## Delete an Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method
 :-:|:-:
 /api/regex|DELETE
 
-###Required Parameters:
-
+### Required Parameters:
 - **deleteCode**: entry's specific delete code
 
-###Optional Parameters:
-
+### Optional Parameters:
 none
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl \
   -X DELETE \
@@ -342,14 +375,11 @@ curl \
   }
 EOF
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -377,7 +407,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
     "deleteCode": "00f0lICHYn0J0Q000TVxXKdR"
@@ -397,7 +428,8 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -427,7 +459,8 @@ var req = http.request(options, function (res) {
 req.write(JSON.stringify({ deleteCode: '00f0lICHYn0J0Q000TVxXKdR' }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -440,33 +473,28 @@ response = requests.request("DELETE", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
-{
-  "message": "Your regex has been deleted."
-}
+### Success Response (HTTP 200)
+```json
+{ "message": "Your regex has been deleted." }
 ```
 
-###Error Response **`400`**
-
-```js
-{"error": "Invalid delete code (Error Id: de5d83ef-fe6c-4127-83d8-4d5c9abdfc5a)"}
+### Error Response (HTTP 400)
+```json
+{ "error": "Invalid delete code (Error Id: de5d83ef-fe6c-4127-83d8-4d5c9abdfc5a)" }
 ```
 
 
 <hr>
-##✪ Create an Entry [⇧](#table-of-contents)
+## Create an Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method|content-type
 :-:|:-:|:-:
 /api/regex|POST|application/json
 
-###Required Parameters:
-
+### Required Parameters:
 - **regex**: your regular expression
 - **flags**: flags to be enabled for this regular expression
 - **delimiter**: delimiter character to be used, i.e. `"`, or `@`, or `/`
@@ -479,29 +507,29 @@ javascript| `/`
 python|`"` or `'`
 golang|`` ` ``
 
-###Optional Parameters:
-
+### Optional Parameters:
 - **testString**: desired test string
 - **substitution**: a substitution pattern for this regex
 - **unitTests**: JSON array containing each unit test, composed of the following variables:
-	- **description**: a description for this unit test
-	- **testString**: string to test against using entry's regular expression
-	- **compareString**: string to compare resulting match to
-	- **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
-	- **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
+  - **description**: a description for this unit test
+  - **testString**: string to test against using entry's regular expression
+  - **compareString**: string to compare resulting match to
+  - **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
+  - **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
 
 criteria|explanation|applicable target
 :-:|:-:|:-:
 `DOES_MATCH`|assert that the regex matches testString of unit test|`REGEX`
 `DOES_NOT_MATCH`|assert that the regex does not match testString of unit test|`REGEX`
-`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given testString of unit test, starts with compareString|`0` or capture group `#`
-`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given testString of unit test, ends with compareString|`0` or capture group `#`
-`CONTAINS`|assert that the regex match or selected capture group, <br/>given testString of unit test, contains compareString|`0` or capture group `#`
-`EQUALS`|assert that the regex match or selected capture group, <br/>given testString of unit test, equals compareString|`0` or capture group `#`
-`IS_NULL`|assert that the full match or selected capture group, <br/>given testString of unit test, does not match or capture anything|`0` or capture group `#`
+`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *starts with* **compareString**|`0` or capture group `#`
+`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *ends with* **compareString**|`0` or capture group `#`
+`CONTAINS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *contains* **compareString**|`0` or capture group `#`
+`EQUALS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *equals* **compareString**|`0` or capture group `#`
+`IS_NULL`|assert that the full match or selected capture group, <br/>given **testString** of unit test, *does not match* or capture anything|`0` or capture group `#`
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X POST -H "Expect:" -H "Content-Type: application/json" -d '  {
   "regex":"\\w+",
@@ -513,7 +541,7 @@ curl -X POST -H "Expect:" -H "Content-Type: application/json" -d '  {
     { "description":"testing ok festering not ok",
       "criteria":"DOES_NOT_MATCH",
       "target":"REGEX",
-      "testString":"festering" }, 
+      "testString":"festering" },
     { "description":"word should match",
       "criteria":"DOES_MATCH",
       "testString":"awesomelicious",
@@ -546,14 +574,11 @@ curl -X POST -H "Expect:" -H "Content-Type: application/json" -d '  {
   ]
 }' "https://regex101.com/api/regex"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 $fields = array (
@@ -647,7 +672,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
     "regex": "\\w+",
@@ -712,7 +738,8 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -744,7 +771,7 @@ req.write(JSON.stringify({ regex: '\\w+',
   flags: 'g',
   delimiter: '@',
   flavor: 'pcre',
-  unitTests: 
+  unitTests:
    [ { description: 'testing ok festering not ok',
        criteria: 'DOES_NOT_MATCH',
        target: 'REGEX',
@@ -780,7 +807,8 @@ req.write(JSON.stringify({ regex: '\\w+',
        compareString: null } ] }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -793,12 +821,11 @@ response = requests.request("POST", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
+### Success Response (HTTP 200)
+```json
 {
   "deleteCode": "00f0lICHYn0J0Q000TVxXKdR",
   "permalinkFragment": "FNTZ51",
@@ -806,54 +833,52 @@ print(response.text)
   "isLibraryEntry": false
 }
 ```
-###Error Response **`400`**
 
-```js
-{"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
+### Error Response (HTTP 400)
+```json
+{ "error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
 ```
 
 
 <hr>
-##✪ Update an Entry [⇧](#table-of-contents)
+## Update an Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method|content-type
 :-:|:-:|:-:
 /api/regex|POST|application/json
 
-###Required Parameters:
-
-
+### Required Parameters:
 - **regex**: your regular expression
 - **flags**: flags to be enabled for this regular expression
 - **delimiter**: delimiter character to be used, i.e. `"`, or `@`, or `/`
 - **flavor**: desired regular expression engine, i.e. `pcre`, or `python`, or `javascript`, etc.
-- **permalinkFragment**: the unique ID for the entry you wish to update. 
-<br />*Note: If this parameter is ommitted, a new entry will be created instead.*
+- **permalinkFragment**: the unique ID for the entry you wish to update.  
+  *Note*: If this parameter is ommitted, a new entry will be created instead.
 
 
-###Optional Parameters:
-
+### Optional Parameters:
 - **testString**: desired test string
 - **substitution**: a substitution pattern for this regex
 - **unitTests**: JSON array containing each unit test, composed of the following variables:
-	- **description**: a description for this unit test
-	- **testString**: string to test against using entry's regular expression
-	- **compareString**: string to compare resulting match to
-	- **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
-	- **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
+  - **description**: a description for this unit test
+  - **testString**: string to test against using entry's regular expression
+  - **compareString**: string to compare resulting match to
+  - **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
+  - **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
 
 criteria|explanation|applicable target
 :-:|:-:|:-:
 `DOES_MATCH`|assert that the regex matches testString of unit test|`REGEX`
 `DOES_NOT_MATCH`|assert that the regex does not match testString of unit test|`REGEX`
-`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given testString of unit test, starts with compareString|`0` or capture group `#`
-`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given testString of unit test, ends with compareString|`0` or capture group `#`
-`CONTAINS`|assert that the regex match or selected capture group, <br/>given testString of unit test, contains compareString|`0` or capture group `#`
-`EQUALS`|assert that the regex match or selected capture group, <br/>given testString of unit test, equals compareString|`0` or capture group `#`
-`IS_NULL`|assert that the full match or selected capture group, <br/>given testString of unit test, does not match or capture anything|`0` or capture group `#`
+`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *starts with* **compareString**|`0` or capture group `#`
+`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *ends with* **compareString**|`0` or capture group `#`
+`CONTAINS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *contains* **compareString**|`0` or capture group `#`
+`EQUALS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *equals* **compareString**|`0` or capture group `#`
+`IS_NULL`|assert that the full match or selected capture group, <br/>given **testString** of unit test, *does not match* or capture anything|`0` or capture group `#`
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X POST -H "Expect:" -H "Content-Type: application/json" -d '  {
   "regex":"\\w+",
@@ -913,14 +938,11 @@ curl -X POST -H "Expect:" -H "Content-Type: application/json" -d '  {
   ]
 }' "https://regex101.com/api/regex"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 $fields = array (
@@ -930,23 +952,23 @@ $fields = array (
   'delimiter' => '@',
   'flavor' => 'pcre',
   'permalinkFragment' => 'zf3ouS',
-  'unitTests' => 
+  'unitTests' =>
   array (
-    0 => 
+    0 =>
     array (
       'description' => 'testing ok festering not ok',
       'criteria' => 'DOES_NOT_MATCH',
       'target' => 'REGEX',
       'testString' => 'festering',
     ),
-    1 => 
+    1 =>
     array (
       'description' => 'word should match',
       'criteria' => 'DOES_MATCH',
       'testString' => 'awesomelicious',
       'target' => 'REGEX',
     ),
-    2 => 
+    2 =>
     array (
       'description' => 'match starts with',
       'criteria' => 'STARTS_WITH',
@@ -954,7 +976,7 @@ $fields = array (
       'target' => '0',
       'compareString' => 'bird',
     ),
-    3 => 
+    3 =>
     array (
       'description' => 'match ends with',
       'criteria' => 'ENDS_WITH',
@@ -962,7 +984,7 @@ $fields = array (
       'target' => '0',
       'compareString' => 'poop',
     ),
-    4 => 
+    4 =>
     array (
       'description' => 'there should be a word in here somewhere',
       'criteria' => 'CONTAINS',
@@ -970,7 +992,7 @@ $fields = array (
       'target' => '0',
       'compareString' => 'word',
     ),
-    5 => 
+    5 =>
     array (
       'description' => 'bird is the word, for real',
       'criteria' => 'EQUALS',
@@ -978,7 +1000,7 @@ $fields = array (
       'target' => '0',
       'compareString' => 'bird is the word',
     ),
-    6 => 
+    6 =>
     array (
       'description' => 'no result',
       'criteria' => 'IS_NULL',
@@ -1015,7 +1037,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
     "regex": "\\w+",
@@ -1082,7 +1105,8 @@ xhr.setRequestHeader("expect", "");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -1116,7 +1140,7 @@ req.write(JSON.stringify({ regex: '\\w+',
   delimiter: '@',
   flavor: 'pcre',
   permalinkFragment: 'zf3ouS',
-  unitTests: 
+  unitTests:
    [ { description: 'testing ok festering not ok',
        criteria: 'DOES_NOT_MATCH',
        target: 'REGEX',
@@ -1152,7 +1176,8 @@ req.write(JSON.stringify({ regex: '\\w+',
        compareString: null } ] }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -1168,12 +1193,11 @@ response = requests.request("POST", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
+### Success Response (HTTP 200)
+```json
 {
   "deleteCode": null,
   "permalinkFragment": "SMEOqX",
@@ -1181,45 +1205,45 @@ print(response.text)
   "isLibraryEntry": false
 }
 ```
-###Error Response **`400,403`**
 
-```js
-{"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
+### Error Response (HTTP 400 or HTTP 403)
+```json
+{ "error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
 ```
 
-#✦ Authenticated methods
 
-##✪ Edit Entry Tags [⇧](#table-of-contents)
->**This method requires authentication**.
+
+# Authenticated methods
+
+
+## Edit Entry Tags [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
 :-:|:-:
 /api/user/history/**uniqueID**/**version#**/tags|PUT
 
-###Required Parameters:
+### Required Parameters:
 - **uniqueID**: entry's unique ID
 - **version#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
-- **tags**: desired tags
-	- *Note:* this is not cumulative, it will replace the tags altogether. If an empty array is sent, all tags will be removed from the entry.
+- **tags**: desired tags  
+  *Note*: this is not cumulative, it will replace the tags altogether. If an empty array is sent, all tags will be removed from the entry.
 
-###Optional Parameters:
-
+### Optional Parameters:
 none
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X PUT -H "Content-Type: application/json" \
 -d '{"tags":["taggy","wimpy","awesome"]}' "https://regex101.com/api/user/history/YtA4hF/1/tags"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -1247,7 +1271,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
     "tags": [
@@ -1271,7 +1296,8 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -1301,7 +1327,8 @@ var req = http.request(options, function (res) {
 req.write(JSON.stringify({ tags: [ 'taggy', 'wimpy', 'awesome' ] }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -1314,53 +1341,48 @@ response = requests.request("PUT", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
-{
-  "message": "Tags updated"
-}
+### Success Response (HTTP 200)
+```json
+{ "message": "Tags updated" }
 ```
-###Error Response **`404`**
 
-```js
-{"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
+### Error Response (HTTP 404)
+```json
+{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
+
+
 <hr>
-##✪ Edit Entry Title [⇧](#table-of-contents)
->**This method requires authentication**.
+## Edit Entry Title [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
 :-:|:-:
 /api/user/history/**uniqueID**/**version#**/title|PUT
 
-###Required Parameters:
-
+### Required Parameters:
 - **uniqueID**: entry's unique ID
 - **version#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
 - **title**: desired title
 
-###Optional Parameters:
-
+### Optional Parameters:
 none
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X PUT -H "Content-Type: application/json" \
 -d '{"title":"Awesomest Title"}' "https://regex101.com/api/user/history/YtA4hF/1/title"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -1388,7 +1410,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
     "title": "Awesomest Title Here"
@@ -1408,7 +1431,8 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -1438,7 +1462,8 @@ var req = http.request(options, function (res) {
 req.write(JSON.stringify({ title: 'Testing now again' }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -1451,52 +1476,47 @@ response = requests.request("PUT", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
-{
-  "message": "Title updated"
-}
+### Success Response (HTTP 200)
+```json
+{ "message": "Title updated" }
 ```
-###Error Response **`400,404`**
 
-```js
-{"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
+### Error Response (HTTP 400 or HTTP 404)
+```json
+{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
+
+
 <hr>
-##✪ Lock or Unlock Entry [⇧](#table-of-contents)
->**This method requires authentication**.
+## Lock or Unlock Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
 :-:|:-:
 /api/user/history/**uniqueID**/lock|PUT
 
-###Required Parameters:
-
+### Required Parameters:
 - **uniqueID**: entry's unique ID
 - **isLocked**: can be `true` or `false`
 
-###Optional Parameters:
-
+### Optional Parameters:
 none
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X PUT -H "Content-Type: application/json" \
 -d '{"isLocked":"true"}' "https://regex101.com/api/user/history/YtA4hF/lock"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -1524,7 +1544,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
     "isLocked": "true"
@@ -1544,7 +1565,8 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -1574,7 +1596,8 @@ var req = http.request(options, function (res) {
 req.write(JSON.stringify({ isLocked: 'true' }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -1587,53 +1610,48 @@ response = requests.request("PUT", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
-{
-  "message": "Lock status updated"
-}
+### Success Response (HTTP 200)
+```json
+{ "message": "Lock status updated" }
 ```
-###Error Response **`400,403`**
 
-```js
-{"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
+### Error Response (HTTP 400 or HTTP 403)
+```json
+{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
+
+
 <hr>
-##✪ Mark or Unmark Entry as Favorite [⇧](#table-of-contents)
->**This method requires authentication**.
+## Mark or Unmark Entry as Favorite [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
 :-:|:-:
 /api/user/favorite/**uniqueID**/**version#**|PUT
 
-###Required Parameters:
-
+### Required Parameters:
 - **uniqueID**: entry's unique ID<br/>
 - **isFavorite**: changes favorite status for entry with uniqueID specified. Can be `true` or `false`.<br/>
 - **version#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
 
-###Optional Parameters:
-
+### Optional Parameters:
 none
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X PUT -H "Content-Type: application/json" \
 -d '{"isFavorite":true}' "https://regex101.com/api/user/favorite/Ub4W2T/1"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -1661,7 +1679,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
     "isFavorite": true
@@ -1681,7 +1700,8 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -1711,7 +1731,8 @@ var req = http.request(options, function (res) {
 req.write(JSON.stringify({ isFavorite: true }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -1724,56 +1745,48 @@ response = requests.request("PUT", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
-{
-  "message": "Favorite status updated"
-}
+### Success Response (HTTP 200)
+```json
+{ "message": "Favorite status updated" }
 ```
-###Error Response **`400`**
 
-```js
-{
-  "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)"
-}
+### Error Response (HTTP 400)
+```json
+{ "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)" }
 ```
+
+
 <hr>
-
-##✪ Mark or Unmark Entry as Private [⇧](#table-of-contents)
->**This method requires authentication**.
+## Mark or Unmark Entry as Private [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
 :-:|:-:
 /api/user/history/**uniqueID**/private|PUT
 
-###Required Parameters:
-
+### Required Parameters:
 - **uniqueID**: entry's unique ID<br/>
-- **isPrivate**: changes private status for entry with uniqueID specified. Can be `true` or `false`.
-	- *Note:* you may not mark an entry submitted to the library as private
+- **isPrivate**: changes private status for entry with uniqueID specified. Can be `true` or `false`.  
+  *Note*: you may not mark an entry submitted to the library as private
 
 
-###Optional Parameters:
-
+### Optional Parameters:
 none
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X PUT -H "Content-Type: application/json" -d '{"isPrivate":true}' "https://regex101.com/api/user/history/8UvNcD/private"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -1801,7 +1814,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
   "isPrivate": true
@@ -1821,7 +1835,8 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -1851,7 +1866,8 @@ var req = http.request(options, function (res) {
 req.write(JSON.stringify({ isPrivate: true }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -1864,54 +1880,46 @@ response = requests.request("PUT", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
-{
-  "message": "Private status updated"
-}
+### Success Response (HTTP 200)
+```json
+{ "message": "Private status updated" }
 ```
-###Error Response **`400,403`**
 
-```js
-{
-  "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)"
-}
+### Error Response (HTTP 400 or HTTP 403)
+```json
+{ "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)" }
 ```
+
+
 <hr>
-
-##✪ List All User Entries [⇧](#table-of-contents)
->**This method requires authentication**.
+## List All User Entries [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
 :-:|:-:
 /api/user/history/all/**page#**|GET
 /api/user/history/all/1/?**filterTags**=awesome&**filterTags**=taggy|GET
 
-###Required Parameters:
-
+### Required Parameters:
 - **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first.
 
-###Optional Parameters:
-
+### Optional Parameters:
 - **filterTags**: filter results by tags, multiple tags can be passed
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X GET "https://regex101.com/api/user/history/all/1/?filterTags=api"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -1935,7 +1943,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = null;
 
@@ -1952,7 +1961,8 @@ xhr.open("GET", "https://regex101.com/api/user/history/all/1/?filterTags=api");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -1979,7 +1989,8 @@ var req = http.request(options, function (res) {
 
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -1991,12 +2002,11 @@ response = requests.request("GET", url, params=querystring)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
+### Success Response (HTTP 200)
+```json
 {
   "allTags": [
     "taggy",
@@ -2029,41 +2039,39 @@ print(response.text)
   ]
 }
 ```
-###Error Response **`400`**
 
-```js
-{"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
+### Error Response (HTTP 400)
+```json
+{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
+
+
 <hr>
-##✪ List User Favorite Entries [⇧](#table-of-contents)
->**This method requires authentication**.
+## List User Favorite Entries [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
-:-:|:-:|:-:
+:-:|:-:
 /api/user/history/favorites/**page#**|GET
 /api/user/history/favorites/**page#**?**filterTags**=awesome&**filterTags**=taggy|GET
 
-###Required Parameters:
-
+### Required Parameters:
 - **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
-###Optional Parameters:
-
+### Optional Parameters:
 - **filterTags**: filter results by tags, multiple tags can be passed
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X GET "https://regex101.com/api/user/history/favorites/1/?filterTags=api"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -2087,7 +2095,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = null;
 
@@ -2104,7 +2113,8 @@ xhr.open("GET", "https://regex101.com/api/user/history/favorites/1/?filterTags=a
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -2131,7 +2141,8 @@ var req = http.request(options, function (res) {
 
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -2143,12 +2154,11 @@ response = requests.request("GET", url, params=querystring)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
+### Success Response (HTTP 200)
+```json
 {
   "allTags": [
     "taggy",
@@ -2181,40 +2191,38 @@ print(response.text)
   ]
 }
 ```
-###Error Response **`400`**
 
-```js
-{"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
+### Error Response (HTTP 400)
+```json
+{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
+
+
 <hr>
-##✪ List User Authored Entries [⇧](#table-of-contents)
->**This method requires authentication**.
+## List User Authored Entries [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
-:-:|:-:|:-:
+:-:|:-:
 /api/user/history/mine/**page#**|GET
 /api/user/history/mine/**page#**?**filterTags**=awesome&**filterTags**=taggy|GET
-###Required Parameters:
-
+### Required Parameters:
 - **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
-###Optional Parameters:
-
+### Optional Parameters:
 - **filterTags**: filter results by tags, multiple tags can be passed
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X GET "https://regex101.com/api/user/history/mine/1/?filterTags=taggy"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -2238,7 +2246,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = null;
 
@@ -2255,7 +2264,8 @@ xhr.open("GET", "https://regex101.com/api/user/history/mine/1/?filterTags=taggy"
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -2282,7 +2292,8 @@ var req = http.request(options, function (res) {
 
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -2294,12 +2305,11 @@ response = requests.request("GET", url, params=querystring)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
+### Success Response (HTTP 200)
+```json
 {
   "allTags": [
     "taggy",
@@ -2351,42 +2361,40 @@ print(response.text)
   ]
 }
 ```
-###Error Response **`400`**
 
-```js
-{"error":"Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)"}
+### Error Response (HTTP 400)
+```json
+{ "error": "Error message here (Error Id: 528044b7-854e-46f9-ae92-07786bafa663)" }
 ```
+
+
 <hr>
-##✪ List All User Library Entries  [⇧](#table-of-contents)
->**This method requires authentication**.
+## List All User Library Entries  [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
 :-:|:-:
 /api/user/history/library/**page#**|GET
 /api/user/history/library/**page#**?**filterTags**=awesome&**filterTags**=taggy|GET
 
-###Required Parameters:
-
+### Required Parameters:
 - **page#**: page number, using digits; i.e. `1`, `2`, and so on. Number of pages is in the response. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
-###Optional Parameters:
-
+### Optional Parameters:
 - **filterTags**: filter results by tags, multiple tags can be passed
 
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X GET "https://regex101.com/api/user/history/library/1"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -2410,7 +2418,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = null;
 
@@ -2427,7 +2436,8 @@ xhr.open("GET", "https://regex101.com/api/user/history/library/1");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -2454,7 +2464,8 @@ var req = http.request(options, function (res) {
 
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -2464,12 +2475,11 @@ response = requests.request("GET", url)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
+### Success Response (HTTP 200)
+```json
 {
   "allTags": [
     "taggy",
@@ -2517,43 +2527,40 @@ print(response.text)
   ]
 }
 ```
-###Error Response **`400`**
 
-```js
-{"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
+### Error Response (HTTP 400)
+```json
+{ "error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
 ```
-<hr>
 
-##✪ Vote Library Entry Up or Down [⇧](#table-of-contents)
->**This method requires authentication**.
+
+<hr>
+## Vote Library Entry Up or Down [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method
 :-:|:-:
 /api/library/**uniqueID**/vote|POST
 
-###Required Parameters:
-
+### Required Parameters:
 - **uniqueID**: entry's unique ID<br/>
 - **vote**: vote entry up by sending value `1`, down by sending `-1`, or withdraw your vote by sending `0`.
 
-###Optional Parameters:
-
+### Optional Parameters:
 none
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X POST -H "Content-Type: application/json" \
 -d '{"vote": 0}' "https://regex101.com/api/library/GeIOpq/vote"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
@@ -2581,7 +2588,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
   "vote": 0
@@ -2601,7 +2609,8 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -2631,7 +2640,8 @@ var req = http.request(options, function (res) {
 req.write(JSON.stringify({ vote: 0 }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -2644,27 +2654,23 @@ response = requests.request("POST", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
-{
-  "message": "Vote registered"
-}
+### Success Response (HTTP 200)
+```json
+{ "message": "Vote registered" }
 ```
-###Error Response **`400, 401`**
 
-```js
-{
-  "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)"
-}
+### Error Response (HTTP 400 or HTTP 401)
+```json
+{ "error": "Error message here (Error Id: d7216117-ce7b-47da-ab77-96a05cc726c4)" }
 ```
+
+
 <hr>
-
-##✪ Publish a Library Entry  [⇧](#table-of-contents)
->**This method requires authentication**.
+## Publish a Library Entry  [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
+> This method requires authentication.
 
 URL|Method|content-type
 :-:|:-:|:-:
@@ -2672,9 +2678,7 @@ URL|Method|content-type
 
 This method will return a `permalinkFragment` which is the entry's unique ID with which you can build both an editor view and a library view: **https://regex101.com/r/UbxW2T/1** and **https://regex101.com/library/UbxW2T**
 
-###Required Parameters:
-
-
+### Required Parameters:
 - **regex**: your regular expression
 - **flags**: flags to be enabled for this regular expression
 - **delimiter**: delimiter character to be used, i.e. `"`, or `@`, or `/`
@@ -2682,30 +2686,30 @@ This method will return a `permalinkFragment` which is the entry's unique ID wit
 - **title**: desired title for this library entry
 - **description**: a description for this regex
 
-###Optional Parameters:
-
+### Optional Parameters:
 - **author**: author's name
 - **testString**: desired test string
 - **substitution**: a substitution pattern for this regex
 - **unitTests**: JSON array containing each unit test, composed of the following variables:
-	- **description**: a description for this unit test
-	- **testString**: string to test against using entry's regular expression
-	- **compareString**: string to compare resulting match to
-	- **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
-	- **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
+  - **description**: a description for this unit test
+  - **testString**: string to test against using entry's regular expression
+  - **compareString**: string to compare resulting match to
+  - **target**: can either be `REGEX` for the entry regex or `0` for the entry's resulting match
+  - **criteria**: match condition, depending on target; it can be `DOES_MATCH`, `DOES_NOT_MATCH`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `EQUALS` or `IS_NULL`
 
 criteria|explanation|applicable target
 :-:|:-:|:-:
 `DOES_MATCH`|assert that the regex matches testString of unit test|`REGEX`
 `DOES_NOT_MATCH`|assert that the regex does not match testString of unit test|`REGEX`
-`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given testString of unit test, starts with compareString|`0` or capture group `#`
-`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given testString of unit test, ends with compareString|`0` or capture group `#`
-`CONTAINS`|assert that the regex match or selected capture group, <br/>given testString of unit test, contains compareString|`0` or capture group `#`
-`EQUALS`|assert that the regex match or selected capture group, <br/>given testString of unit test, equals compareString|`0` or capture group `#`
-`IS_NULL`|assert that the full match or selected capture group, <br/>given testString of unit test, does not match or capture anything|`0` or capture group `#`
+`STARTS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *starts with* **compareString**|`0` or capture group `#`
+`ENDS_WITH`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *ends with* **compareString**|`0` or capture group `#`
+`CONTAINS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *contains* **compareString**|`0` or capture group `#`
+`EQUALS`|assert that the regex match or selected capture group, <br/>given **testString** of unit test, *equals* **compareString**|`0` or capture group `#`
+`IS_NULL`|assert that the full match or selected capture group, <br/>given **testString** of unit test, *does not match* or capture anything|`0` or capture group `#`
 
-###Sample call:
-####cURL
+### Sample calls
+
+#### cURL
 ```php
 curl -X POST -H "Content-Type: application/json" -d '  {
   "regex":"(\\w+)(2)?",
@@ -2767,14 +2771,11 @@ curl -X POST -H "Content-Type: application/json" -d '  {
   ]
 }' "https://regex101.com/api/library"
 ```
-<details>
-  <summary>See this sample call in other languages</summary>
-  <p>
 
-####PHP
+<details><summary>Click to see this sample call in other languages</summary><p>
+
+#### PHP
 ```php
-<?php
-
 $curl = curl_init();
 
 $fields = array (
@@ -2786,23 +2787,23 @@ $fields = array (
   'description' => 'My even more awesome description',
   'author' => 'JohnDoe2',
   'flavor' => 'pcre',
-  'unitTests' => 
+  'unitTests' =>
   array (
-    0 => 
+    0 =>
     array (
       'description' => 'testing ok festering not ok',
       'criteria' => 'DOES_NOT_MATCH',
       'target' => 'REGEX',
       'testString' => 'festering',
     ),
-    1 => 
+    1 =>
     array (
       'description' => 'word should match',
       'criteria' => 'DOES_MATCH',
       'testString' => 'awesomelicious',
       'target' => 'REGEX',
     ),
-    2 => 
+    2 =>
     array (
       'description' => 'match starts with',
       'criteria' => 'STARTS_WITH',
@@ -2810,7 +2811,7 @@ $fields = array (
       'target' => '0',
       'compareString' => 'bird',
     ),
-    3 => 
+    3 =>
     array (
       'description' => 'match ends with',
       'criteria' => 'ENDS_WITH',
@@ -2818,7 +2819,7 @@ $fields = array (
       'target' => '0',
       'compareString' => 'poop',
     ),
-    4 => 
+    4 =>
     array (
       'description' => 'there should be a word in here somewhere',
       'criteria' => 'CONTAINS',
@@ -2826,7 +2827,7 @@ $fields = array (
       'target' => '0',
       'compareString' => 'word',
     ),
-    5 => 
+    5 =>
     array (
       'description' => 'bird is the word, for real',
       'criteria' => 'EQUALS',
@@ -2834,7 +2835,7 @@ $fields = array (
       'target' => '0',
       'compareString' => 'bird is the word',
     ),
-    6 => 
+    6 =>
     array (
       'description' => 'no result',
       'criteria' => 'IS_NULL',
@@ -2870,7 +2871,8 @@ if ($err) {
   echo $response;
 }
 ```
-####JavaScript
+
+#### JavaScript
 ```javascript
 var data = JSON.stringify({
     "regex": "(\\w+)(2)?",
@@ -2938,7 +2940,8 @@ xhr.setRequestHeader("content-type", "application/json");
 
 xhr.send(data);
 ```
-####nodeJS
+
+#### nodeJS
 ```js
 var http = require("https");
 
@@ -2973,7 +2976,7 @@ req.write(JSON.stringify({ regex: '(\\w+)(2)?',
   description: 'My even more awesome description',
   author: 'JohnDoe2',
   flavor: 'pcre',
-  unitTests: 
+  unitTests:
    [ { description: 'testing ok festering not ok',
        criteria: 'DOES_NOT_MATCH',
        target: 'REGEX',
@@ -3009,7 +3012,8 @@ req.write(JSON.stringify({ regex: '(\\w+)(2)?',
        compareString: null } ] }));
 req.end();
 ```
-####Python
+
+#### Python
 ```python
 import requests
 
@@ -3022,23 +3026,15 @@ response = requests.request("POST", url, data=payload, headers=headers)
 
 print(response.text)
 ```
-  </p>
-</details>
 
-###Success Response **`200`**
+</p></details>
 
-```js
-{
-  "permalinkFragment": "UbxW2T",
-}
+### Success Response (HTTP 200)
+```json
+{ "permalinkFragment": "UbxW2T" }
 ```
-###Error Response **`400`**
 
-```js
-{"error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)"}
+### Error Response (HTTP 400)
+```json
+{ "error": "Error Message Here (Error Id: a5844079-8cd6-4b1b-a730-a361facc3aef)" }
 ```
-<hr>
-
-#Contact
-If you bump into any errors while using the API, please [open a new GitHub issue](https://github.com/firasdib/Regex101/issues/new).
-
