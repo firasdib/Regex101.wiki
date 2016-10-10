@@ -520,11 +520,11 @@ golang|`` ` ``
 criteria|explanation<br>(**given regex executed on** testString **of unit test**)|applicable target
 :-:|:-:|:-:
 `DOES_MATCH`|assert that the regex *matches* the whole input|`REGEX`
-`DOES_NOT_MATCH`|assert that the regex *does not match* the whole input|`REGEX`
-`STARTS_WITH`|assert that the target *starts with* **compareString**|`0` or capture group `#`
-`ENDS_WITH`|assert that the target *ends with* **compareString**|`0` or capture group `#`
-`CONTAINS`|assert that the target *contains* **compareString**|`0` or capture group `#`
-`EQUALS`|assert that the target *equals* **compareString**|`0` or capture group `#`
+`DOES_NOT_MATCH`|assert that the regex *doesn't match* the whole input|`REGEX`
+`STARTS_WITH`|assert that the target *starts with* **compareString**|`0` or<br>capture group `#`
+`ENDS_WITH`|assert that the target *ends with* **compareString**|`0` or<br>capture group `#`
+`CONTAINS`|assert that the target *contains* **compareString**|`0` or<br>capture group `#`
+`EQUALS`|assert that the target *equals* **compareString**|`0` or<br>capture group `#`
 `IS_NULL`|assert that the target *does not participate in match*|capture group `#`
 
 ### Sample calls
@@ -869,11 +869,11 @@ URL|Method|content-type
 criteria|explanation<br>(**given regex executed on** testString **of unit test**)|applicable target
 :-:|:-:|:-:
 `DOES_MATCH`|assert that the regex *matches* the whole input|`REGEX`
-`DOES_NOT_MATCH`|assert that the regex *does not match* the whole input|`REGEX`
-`STARTS_WITH`|assert that the target *starts with* **compareString**|`0` or capture group `#`
-`ENDS_WITH`|assert that the target *ends with* **compareString**|`0` or capture group `#`
-`CONTAINS`|assert that the target *contains* **compareString**|`0` or capture group `#`
-`EQUALS`|assert that the target *equals* **compareString**|`0` or capture group `#`
+`DOES_NOT_MATCH`|assert that the regex *doesn't match* the whole input|`REGEX`
+`STARTS_WITH`|assert that the target *starts with* **compareString**|`0` or<br>capture group `#`
+`ENDS_WITH`|assert that the target *ends with* **compareString**|`0` or<br>capture group `#`
+`CONTAINS`|assert that the target *contains* **compareString**|`0` or<br>capture group `#`
+`EQUALS`|assert that the target *equals* **compareString**|`0` or<br>capture group `#`
 `IS_NULL`|assert that the target *does not participate in match*|capture group `#`
 
 ### Sample calls
@@ -2700,11 +2700,11 @@ This method will return a `permalinkFragment` which is the entry's unique ID wit
 criteria|explanation<br>(**given regex executed on** testString **of unit test**)|applicable target
 :-:|:-:|:-:
 `DOES_MATCH`|assert that the regex *matches* the whole input|`REGEX`
-`DOES_NOT_MATCH`|assert that the regex *does not match* the whole input|`REGEX`
-`STARTS_WITH`|assert that the target *starts with* **compareString**|`0` or capture group `#`
-`ENDS_WITH`|assert that the target *ends with* **compareString**|`0` or capture group `#`
-`CONTAINS`|assert that the target *contains* **compareString**|`0` or capture group `#`
-`EQUALS`|assert that the target *equals* **compareString**|`0` or capture group `#`
+`DOES_NOT_MATCH`|assert that the regex *doesn't match* the whole input|`REGEX`
+`STARTS_WITH`|assert that the target *starts with* **compareString**|`0` or<br>capture group `#`
+`ENDS_WITH`|assert that the target *ends with* **compareString**|`0` or<br>capture group `#`
+`CONTAINS`|assert that the target *contains* **compareString**|`0` or<br>capture group `#`
+`EQUALS`|assert that the target *equals* **compareString**|`0` or<br>capture group `#`
 `IS_NULL`|assert that the target *does not participate in match*|capture group `#`
 
 ### Sample calls
