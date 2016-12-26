@@ -2,14 +2,14 @@
 
 # FAQs
 
-> 1. [Is there an offline app for regex101?](https://github.com/firasdib/Regex101/wiki#is-there-an-offline-app-for-regex101)
-> 1. [How to prefill the fields on the interface via URL?](https://github.com/firasdib/Regex101/wiki#how-to-prefill-the-fields-on-the-interface-via-url)
-> 1. [How to input control character on regex101?](https://github.com/firasdib/Regex101/wiki#how-to-input-control-character-on-regex101)
-> 1. [How close does regex101 emulates the engines?](https://github.com/firasdib/Regex101/wiki#how-close-does-regex101-emulates-the-engines)
-> 1. [Why is regex101's result different from PHP's for regex specifying non-ASCII character without `u` flag?](https://github.com/firasdib/Regex101/wiki#why-is-regex101s-result-different-from-phps-for-regex-specifying-non-ascii-character-without-u-flag)
-> 1. [Is there a limit on the size of the input fields?](https://github.com/firasdib/Regex101/wiki#is-there-a-limit-on-the-size-of-the-input-fields)
-> 1. [Is there live help available?](https://github.com/firasdib/Regex101/wiki#is-there-live-help-available)
-> 1. [Will you open source Regex101?](https://github.com/firasdib/Regex101/wiki#will-you-open-source-regex101)
+> 1. [Is there an offline app for regex101?](#is-there-an-offline-app-for-regex101)
+> 1. [How to prefill the fields on the interface via URL?](#how-to-prefill-the-fields-on-the-interface-via-url)
+> 1. [How to input control character on regex101?](#how-to-input-control-character-on-regex101)
+> 1. [How close does regex101 emulates the engines?](#how-close-does-regex101-emulates-the-engines)
+> 1. [Why is regex101's result different from PHP's for regex specifying non-ASCII character without `u` flag?](#why-is-regex101s-result-different-from-phps-for-regex-specifying-non-ascii-character-without-u-flag)
+> 1. [Is there a limit on the size of the input fields?](#is-there-a-limit-on-the-size-of-the-input-fields)
+> 1. [Is there live help available?](#is-there-live-help-available)
+> 1. [Will you open source Regex101?](#will-you-open-source-regex101)
 
 
 ## Is there an offline app for regex101?
