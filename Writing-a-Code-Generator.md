@@ -13,7 +13,7 @@ Please note that your code generator must handle all the possible cases:
 You can experiment with the existing flavors to ensure that yours fulfills all cases.
 
 ```js
-class MyNewLangauge extends PureComponent {
+class MyNewLanguage extends PureComponent {
 
   //
   // Proptypes
