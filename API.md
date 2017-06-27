@@ -69,7 +69,7 @@ Table of Contents
 ## List and/or Search All Library Entries [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method
-:-:|:-:|:-:
+:-:|:-:
 /api/library/**page#**|GET
 /api/library/1?**search**=keyword+here&**order**=MOST_POINTS&**filterFlavors**=pcre|GET
 
@@ -211,6 +211,7 @@ print(response.text)
 
 
 <hr>
+
 ## Retrieve an Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method
@@ -349,6 +350,7 @@ print(response.text)
 
 
 <hr>
+
 ## Delete an Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method
@@ -488,6 +490,7 @@ print(response.text)
 
 
 <hr>
+
 ## Create an Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method|content-type
@@ -841,6 +844,7 @@ print(response.text)
 
 
 <hr>
+
 ## Update an Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 
 URL|Method|content-type
@@ -1356,6 +1360,7 @@ print(response.text)
 
 
 <hr>
+
 ## Edit Entry Title [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
@@ -1491,6 +1496,7 @@ print(response.text)
 
 
 <hr>
+
 ## Lock or Unlock Entry [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
@@ -1625,6 +1631,7 @@ print(response.text)
 
 
 <hr>
+
 ## Mark or Unmark Entry as Favorite [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
@@ -1760,6 +1767,7 @@ print(response.text)
 
 
 <hr>
+
 ## Mark or Unmark Entry as Private [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
@@ -1895,6 +1903,7 @@ print(response.text)
 
 
 <hr>
+
 ## List All User Entries [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
@@ -2047,6 +2056,7 @@ print(response.text)
 
 
 <hr>
+
 ## List User Favorite Entries [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
@@ -2199,6 +2209,7 @@ print(response.text)
 
 
 <hr>
+
 ## List User Authored Entries [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
@@ -2369,6 +2380,7 @@ print(response.text)
 
 
 <hr>
+
 ## List All User Library Entries  [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
@@ -2535,6 +2547,7 @@ print(response.text)
 
 
 <hr>
+
 ## Vote Library Entry Up or Down [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
@@ -2669,6 +2682,7 @@ print(response.text)
 
 
 <hr>
+
 ## Publish a Library Entry  [<sup>&nbsp;**&uarr;**&nbsp;</sup>](#table-of-contents)
 > This method requires authentication.
 
