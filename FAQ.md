@@ -1,5 +1,3 @@
-# This page has *not* been updated to reflect version 2 of the site.
-
 # FAQs
 
 > 1. [Is there an offline app for regex101?](#is-there-an-offline-app-for-regex101)
@@ -14,25 +12,19 @@
 
 ## Is there an offline app for regex101?
 
-Since regex101 runs completely on client side, there are a number of third party apps available.
-
-Check https://github.com/firasdib/Regex101/issues/76
+The website utilizes service workers under the hood, which means, if your browser supports them it will run offline. Nothing is stored or required from the server (after the initial load has been made) which means it can run offline without any hiccups. You can see the issue related here: https://github.com/firasdib/Regex101/issues/76
 
 ## How to prefill the fields on the interface via URL?
 
-For most of the cases, you should be using permalinks instead. Anyway, there is legacy support for this:
+For most of the cases, you should be using permalinks instead. This can be done through the UI or the [API](https://github.com/firasdib/Regex101/wiki/API). If this still does not suit you, you can *prefill* the fields using query parameters like so:
 
-    https://regex101.com/?regex=<regex>&text=<text>&options=<flags>&sub=<replacement>
+    https://regex101.com/?regex=<regex>&testString=<text>&flags=<flags>&subst=<replacement>&delimiter=<delimiter>
 
-From https://github.com/firasdib/Regex101/issues/292
+Note that the content of a permalink will override these flags.
 
 ## How to input control character on regex101?
 
-You shouldn't test those on an online tester in the first place. Anyway, you can work around by setting the `regex_string` testarea directly in the developer console:
-
-    $("#regex_string")[0].value = "test\0string\n"
-
-Which characters are supported depends on the browser implementation, but `\r\n` sequence and lone `\r` are generally converted to `\n`.
+You shouldn't test those on an online tester in the first place. There is no support for it, but you can always try to hack it in yourself with a client side script.
 
 From https://github.com/firasdib/Regex101/issues/257
 
@@ -62,7 +54,7 @@ See also https://github.com/firasdib/Regex101/issues/284
 
 On client side, regex101 doesn't impose any limit. You are only limited by your browser and the processing power of your machine.
 
-When you save your regex as permalinks, there is a limit of 64 KB for the regular expression, the test string and the replacement string each. Data beyond the limit will be silently truncated.
+When you save your regex as permalinks, there is a limit of 64 KB for the regular expression, the test string and the replacement string each. Data beyond the limit will be declined.
 
 From https://github.com/firasdib/Regex101/issues/132#issuecomment-56272586
 
