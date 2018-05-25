@@ -1,1 +1,0 @@
-my footer is so cool
