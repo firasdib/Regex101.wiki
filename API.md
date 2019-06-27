@@ -5,7 +5,7 @@ Some methods require you to authenticate first.
 Authentication can be initiated via a call to `https://regex101.com/connect/[provider]`, where `[provider]` can be `github`, `google`, or `twitter`.
 The OAuth mechanism itself is beyond the purpose of API documentation.
 
-*If you bump into any errors while using the API, please [open a new GitHub issue](https://github.com/firasdib/Regex101/issues/new).*
+*If you bump into any errors while using the API, please [open a new GitHub issue](https://github.com/firasdib/Regex101/issues/new/choose).*
 
 Table of Contents
 =================
