@@ -5,6 +5,6 @@
 - [@nhahtdh](https://github.com/nhahtdh)
 - [@TWiStErRob](https://github.com/TWiStErRob)
 - [@working-name](https://github.com/working-name)
-- [@doqnach](https://github.com/doqnach)
+- [@Doqnach](https://github.com/Doqnach)
 
 The website has gone over many iterations, and started as a simple hobby project which has now grown to become one of the largest regex testing services in the world. You can view all the iterations over on the [web archive](http://web.archive.org/web/*/https://regex101.com).
