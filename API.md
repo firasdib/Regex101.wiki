@@ -70,11 +70,11 @@ Table of Contents
 
 URL|Method
 :-:|:-:
-/api/library/**page#**|GET
+/api/library/**#**|GET
 /api/library/1?**search**=keyword+here&**order**=MOST_POINTS&**filterFlavors**=pcre|GET
 
 ### Required Parameters:
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
+- **#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
 ### Optional Parameters:
 - **search**: desired search keywords  
@@ -1222,11 +1222,11 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/api/user/history/**uniqueID**/**version#**/tags|PUT
+/api/user/history/**uniqueID**/**#**/tags|PUT
 
 ### Required Parameters:
 - **uniqueID**: entry's unique ID
-- **version#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
+- **#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
 - **tags**: desired tags  
   *Note*: this is not cumulative, it will replace the tags altogether. If an empty array is sent, all tags will be removed from the entry.
 
@@ -1363,11 +1363,11 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/api/user/history/**uniqueID**/**version#**/title|PUT
+/api/user/history/**uniqueID**/**#**/title|PUT
 
 ### Required Parameters:
 - **uniqueID**: entry's unique ID
-- **version#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
+- **#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
 - **title**: desired title
 
 ### Optional Parameters:
@@ -1634,12 +1634,12 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/api/user/favorite/**uniqueID**/**version#**|PUT
+/api/user/favorite/**uniqueID**/**#**|PUT
 
 ### Required Parameters:
 - **uniqueID**: entry's unique ID<br/>
 - **isFavorite**: changes favorite status for entry with uniqueID specified. Can be `true` or `false`.<br/>
-- **version#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
+- **#**: entry's version number, using digits; i.e. `1`, `2`, and so on.
 
 ### Optional Parameters:
 none
@@ -1906,11 +1906,11 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/api/user/history/all/**page#**|GET
+/api/user/history/all/**#**|GET
 /api/user/history/all/1/?**filterTags**=awesome&**filterTags**=taggy|GET
 
 ### Required Parameters:
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first.
+- **#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first.
 
 ### Optional Parameters:
 - **filterTags**: filter results by tags, multiple tags can be passed
@@ -2059,11 +2059,11 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/api/user/history/favorites/**page#**|GET
-/api/user/history/favorites/**page#**?**filterTags**=awesome&**filterTags**=taggy|GET
+/api/user/history/favorites/**#**|GET
+/api/user/history/favorites/**#**?**filterTags**=awesome&**filterTags**=taggy|GET
 
 ### Required Parameters:
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
+- **#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
 ### Optional Parameters:
 - **filterTags**: filter results by tags, multiple tags can be passed
@@ -2212,10 +2212,10 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/api/user/history/mine/**page#**|GET
-/api/user/history/mine/**page#**?**filterTags**=awesome&**filterTags**=taggy|GET
+/api/user/history/mine/**#**|GET
+/api/user/history/mine/**#**?**filterTags**=awesome&**filterTags**=taggy|GET
 ### Required Parameters:
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
+- **#**: page number, using digits; i.e. `1`, `2`, and so on. Can be obtained by listing any page first. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
 ### Optional Parameters:
 - **filterTags**: filter results by tags, multiple tags can be passed
@@ -2383,11 +2383,11 @@ print(response.text)
 
 URL|Method
 :-:|:-:
-/api/user/history/library/**page#**|GET
-/api/user/history/library/**page#**?**filterTags**=awesome&**filterTags**=taggy|GET
+/api/user/history/library/**#**|GET
+/api/user/history/library/**#**?**filterTags**=awesome&**filterTags**=taggy|GET
 
 ### Required Parameters:
-- **page#**: page number, using digits; i.e. `1`, `2`, and so on. Number of pages is in the response. If submitted page number is beyond what is available, the highest page number results are returned instead.
+- **#**: page number, using digits; i.e. `1`, `2`, and so on. Number of pages is in the response. If submitted page number is beyond what is available, the highest page number results are returned instead.
 
 ### Optional Parameters:
 - **filterTags**: filter results by tags, multiple tags can be passed
