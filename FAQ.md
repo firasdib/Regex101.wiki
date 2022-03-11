@@ -2,6 +2,7 @@
 
 > 1. [Is there an offline app for regex101?](#is-there-an-offline-app-for-regex101)
 > 1. [How to prefill the fields on the interface via URL?](#how-to-prefill-the-fields-on-the-interface-via-url)
+> 1. [How to get / link the latest version of a regex URL or entry?](#how-to-get--link-the-latest-version-of-a-regex-url-or-entry)
 > 1. [How to input control character on regex101?](#how-to-input-control-character-on-regex101)
 > 1. [How close does regex101 emulate the engines?](#how-close-does-regex101-emulate-the-engines)
 > 1. [Why is regex101's result different from PHP's for regex specifying non-ASCII character without `u` flag?](#why-is-regex101s-result-different-from-phps-for-regex-specifying-non-ascii-character-without-u-flag)
@@ -21,6 +22,10 @@ For most of the cases, you should be using permalinks instead. This can be done 
     https://regex101.com/?regex=<regex>&testString=<text>&flags=<flags>&subst=<replacement>&delimiter=<delimiter>
 
 Note that the content of a permalink will override these flags.
+
+## How to get / link the latest version of a regex URL or entry?
+
+Append `/latest` to a regex link rather than the version number. For example: [https://regex101.com/r/JvLFcG/latest](https://regex101.com/r/JvLFcG/latest)
 
 ## How to input control character on regex101?
 
