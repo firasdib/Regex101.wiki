@@ -2,7 +2,7 @@
 
 > 1. [Is there an offline app for regex101?](#is-there-an-offline-app-for-regex101)
 > 1. [How to prefill the fields on the interface via URL?](#how-to-prefill-the-fields-on-the-interface-via-url)
-> 1. [How to get / link the latest version of a regex URL or entry?](#how-to-get--link-the-latest-version-of-a-regex-url-or-entry)
+> 1. [How to get / link the latest/newest version of a regex URL or entry?](#how-to-get--link-the-latest-version-of-a-regex-url-or-entry)
 > 1. [How to input control character on regex101?](#how-to-input-control-character-on-regex101)
 > 1. [How close does regex101 emulate the engines?](#how-close-does-regex101-emulate-the-engines)
 > 1. [Why is regex101's result different from PHP's for regex specifying non-ASCII character without `u` flag?](#why-is-regex101s-result-different-from-phps-for-regex-specifying-non-ascii-character-without-u-flag)
