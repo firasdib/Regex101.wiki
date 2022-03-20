@@ -4,4 +4,6 @@ No data is ever sent to the server unless you explicitly do so. If you hit `Save
 
 When you sign in through any third party using oauth, none of your private information is saved on my server. Only an identifier retrieved from the third party is used in order to identify your account uniquely in the future.
 
+The site uses Google Analytics to obtain anonymous analytics. No information that can identify individuals, or the information input into the website, is transferred.
+
 I hold no responsibility for what you save, so think twice before you save and always save the delete link.
