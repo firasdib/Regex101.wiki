@@ -65,7 +65,7 @@ From https://github.com/firasdib/Regex101/issues/132#issuecomment-56272586
 
 ## Is there live help available?
 
-Feel free to drop in IRC channel at https://webchat.freenode.net/?nick=regex101-....&channels=regex
+Feel free to drop in IRC channel at https://web.libera.chat/?nick=regex101-?&chan=#regex
 
 ## Will you open source Regex101?
 
