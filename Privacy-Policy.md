@@ -7,4 +7,4 @@ When you sign in through any third party using oauth, none of your private infor
 
 I hold no responsibility for what you save, so think twice before you save and always save the delete link.
 
-Formal privacy policy can be found [here](https://localhost/static/assets/privacy_policy.md).
+Formal privacy policy can be found [here](https://regex101.com/static/assets/privacy_policy.md).
